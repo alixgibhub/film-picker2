@@ -32,7 +32,7 @@ a{color:inherit}
 #app{height:100dvh;display:flex;flex-direction:column;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);max-width:560px;margin:0 auto}
 header{display:flex;align-items:center;gap:10px;padding:10px 16px 6px}
 header h1{font:700 22px/1 var(--serif);margin:0;flex:1;letter-spacing:-.01em}
-.logo{height:.72em;width:auto;fill:var(--acc);margin-right:8px;vertical-align:-1px}
+.logo{height:.9em;width:auto;fill:var(--acc);margin-right:8px;vertical-align:-2px}
 .tabs{display:flex;background:var(--panel);border-radius:999px;padding:4px}
 .tabs button{height:36px;padding:0 14px;border-radius:999px;font-size:14px;font-weight:600;color:var(--mute);display:flex;align-items:center;gap:6px}
 .tabs button[aria-selected=true]{background:var(--ink);color:var(--bg)}
@@ -46,7 +46,7 @@ header h1{font:700 22px/1 var(--serif);margin:0;flex:1;letter-spacing:-.01em}
 </style>
 <div id="app">
 <header>
-  <h1><svg class="logo" viewBox="0 0 18 12" aria-hidden="true" shape-rendering="crispEdges"><path d="M1 0h4v1h-4zM8 0h4v1h-4zM0 1h6v1h-6zM7 1h6v1h-6zM0 2h2v1h-2zM4 2h2v1h-2zM7 2h2v1h-2zM11 2h2v1h-2zM0 3h2v1h-2zM4 3h2v1h-2zM7 3h2v1h-2zM11 3h2v1h-2zM0 4h6v1h-6zM7 4h6v1h-6zM1 5h4v1h-4zM8 5h4v1h-4zM0 6h14v1h-14zM17 6h1v1h-1zM0 7h14v1h-14zM16 7h2v1h-2zM0 8h2v1h-2zM4 8h14v1h-14zM0 9h2v1h-2zM4 9h14v1h-14zM0 10h14v1h-14zM16 10h2v1h-2zM0 11h14v1h-14zM17 11h1v1h-1z"/></svg>Film picker</h1>
+  <h1><svg class="logo" viewBox="0 0 16 20" aria-hidden="true" shape-rendering="crispEdges"><path d="M3 0h2v1h-2zM7 0h3v1h-3zM12 0h2v1h-2zM2 1h13v1h-13zM1 2h4v1h-4zM6 2h5v1h-5zM12 2h4v1h-4zM0 3h8v1h-8zM9 3h7v1h-7zM0 4h3v1h-3zM4 4h8v1h-8zM13 4h3v1h-3zM0 5h16v1h-16zM0 7h16v1h-16zM1 8h3v1h-3zM6 8h4v1h-4zM12 8h3v1h-3zM1 9h3v1h-3zM6 9h4v1h-4zM12 9h3v1h-3zM1 10h3v1h-3zM6 10h4v1h-4zM12 10h3v1h-3zM1 11h3v1h-3zM6 11h4v1h-4zM12 11h3v1h-3zM2 12h2v1h-2zM6 12h4v1h-4zM12 12h2v1h-2zM2 13h2v1h-2zM6 13h4v1h-4zM12 13h2v1h-2zM2 14h2v1h-2zM6 14h4v1h-4zM12 14h2v1h-2zM2 15h2v1h-2zM6 15h4v1h-4zM12 15h2v1h-2zM3 16h2v1h-2zM6 16h4v1h-4zM11 16h2v1h-2zM3 17h2v1h-2zM6 17h4v1h-4zM11 17h2v1h-2zM3 18h2v1h-2zM6 18h4v1h-4zM11 18h2v1h-2zM3 19h10v1h-10z"/></svg>Film picker</h1>
   <div class="tabs" role="tablist">
     <button role="tab" id="tabSwipe" aria-selected="true">Swipe</button>
     <button role="tab" id="tabPicks" aria-selected="false">My picks <span class="count" id="pickCount">0</span></button>
