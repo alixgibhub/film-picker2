@@ -458,7 +458,8 @@ const KEY = "antwerp-film-picker.v1";
         <a class="btn ghost" href="${esc(gcal(n))}" target="_blank" rel="noopener">Add to Google Calendar</a></div>`).join("") +
       `<div class="actions"><button class="btn ghost" id="copyWa">Copy WhatsApp message</button></div>`
       : `<p class="hint" style="margin-top:20px">Tap a screening to choose it — your calendar events appear here.</p><div class="actions"><button class="btn ghost" id="copyWa">Copy WhatsApp message</button></div>`;
-    v.innerHTML = `<div class="row"><button class="toggle" id="nightT" role="switch" aria-checked="${S.night}"><span class="sw"></span>Show all screenings on the same night</button></div>${body}${evs}${resetHtml()}${N.length ? `<div class="addall"><button class="btn acc" id="addAll">📅 Add all to calendar · ${N.length} night${N.length === 1 ? "" : "s"}</button><small>Choose your Cinema calendar, then Add All</small></div>` : ""}`;
+    const addTop = N.length ? `<button class="btn acc" id="addAll" style="width:100%;margin:6px 0 4px">📅 Add all to calendar · ${N.length} night${N.length === 1 ? "" : "s"}</button>` : "";
+    v.innerHTML = `${addTop}<div class="row"><button class="toggle" id="nightT" role="switch" aria-checked="${S.night}"><span class="sw"></span>Show all screenings on the same night</button></div>${body}${evs}${resetHtml()}${N.length ? `<div class="addall"><button class="btn acc" id="addAll">📅 Add all to calendar · ${N.length} night${N.length === 1 ? "" : "s"}</button><small>Choose your Cinema calendar, then Add All</small></div>` : ""}`;
   }
   const resetHtml = () => `<div class="foot"><button class="btn ghost" id="reset">Start over</button></div>`;
 
