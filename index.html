@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Film picker</title>
+<meta name="version" content="3">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&display=swap" rel="stylesheet">
@@ -82,6 +83,7 @@ header h1{font:700 22px/1 var(--serif);margin:0;flex:1;letter-spacing:-.01em}
 .btn{height:48px;padding:0 22px;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
 .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
 .btn.acc{background:var(--acc);color:#fff}
+.btn:disabled{opacity:.4}
 .controls{display:flex;justify-content:center;align-items:center;gap:16px;padding:14px 16px 12px}
 .cbtn{border-radius:50%;display:grid;place-items:center;background:var(--panel);border:1px solid var(--line);transition:transform .15s}
 .cbtn:active{transform:scale(.9)}
@@ -458,7 +460,7 @@ const KEY = "antwerp-film-picker.v1";
         <a class="btn ghost" href="${esc(gcal(n))}" target="_blank" rel="noopener">Add to Google Calendar</a></div>`).join("") +
       `<div class="actions"><button class="btn ghost" id="copyWa">Copy WhatsApp message</button></div>`
       : `<p class="hint" style="margin-top:20px">Tap a screening to choose it — your calendar events appear here.</p><div class="actions"><button class="btn ghost" id="copyWa">Copy WhatsApp message</button></div>`;
-    const addTop = N.length ? `<button class="btn acc" id="addAll" style="width:100%;margin:6px 0 4px">📅 Add all to calendar · ${N.length} night${N.length === 1 ? "" : "s"}</button>` : "";
+    const addTop = `<button class="btn acc" id="addAll" style="width:100%;margin:6px 0 4px" ${N.length ? "" : "disabled"}>📅 Add all to calendar${N.length ? ` · ${N.length} night${N.length === 1 ? "" : "s"}` : ""}</button>${N.length ? "" : `<p class="hint" style="text-align:center">Tap screening times below to choose them</p>`}`;
     v.innerHTML = `${addTop}<div class="row"><button class="toggle" id="nightT" role="switch" aria-checked="${S.night}"><span class="sw"></span>Show all screenings on the same night</button></div>${body}${evs}${resetHtml()}${N.length ? `<div class="addall"><button class="btn acc" id="addAll">📅 Add all to calendar · ${N.length} night${N.length === 1 ? "" : "s"}</button><small>Choose your Cinema calendar, then Add All</small></div>` : ""}`;
   }
   const resetHtml = () => `<div class="foot"><button class="btn ghost" id="reset">Start over</button></div>`;
