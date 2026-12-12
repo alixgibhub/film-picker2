@@ -476,8 +476,8 @@ const KEY = "antwerp-film-picker.v1";
       `<div class="actions"><button class="btn ghost" id="copyWa">Copy WhatsApp message</button></div>`
       : `<p class="hint" style="margin-top:20px">Tap a screening to choose it — your calendar events appear here.</p><div class="actions"><button class="btn ghost" id="copyWa">Copy WhatsApp message</button></div>`;
     const evN = eveningNights();
-    const addTop = `<button class="btn acc addAllBtn" style="width:100%;margin:6px 0 4px" ${evN ? "" : "disabled"}>📅 Add all evenings to calendar${evN ? ` · ${evN} night${evN === 1 ? "" : "s"}` : ""}</button><p class="hint" style="text-align:center">Ticks every screening of your picks (weekdays from 18:00, weekends all day) and makes one event per evening</p>`;
-    v.innerHTML = `${addTop}<div class="row"><button class="toggle" id="nightT" role="switch" aria-checked="${S.night}"><span class="sw"></span>Show all screenings on the same night</button></div>${body}${evs}${resetHtml()}${evN ? `<div class="addall"><button class="btn acc addAllBtn">📅 Add all evenings to calendar · ${evN} night${evN === 1 ? "" : "s"}</button><small>Choose your Cinema calendar, then Add All</small></div>` : ""}`;
+    const addTop = `<button class="btn ghost selAllBtn" style="width:100%;margin:6px 0 4px" ${evN ? "" : "disabled"}>Select all</button><p class="hint" style="text-align:center">Weekdays from 18:00, weekends all day</p>`;
+    v.innerHTML = `${addTop}<div class="row"><button class="toggle" id="nightT" role="switch" aria-checked="${S.night}"><span class="sw"></span>Show all screenings on the same night</button></div>${body}${evs}${resetHtml()}${N.length ? `<div class="addall"><button class="btn acc addAllBtn">📅 Add to calendar · ${N.length} night${N.length === 1 ? "" : "s"}</button><small>One event per evening · choose your Cinema calendar, then Add All</small></div>` : ""}`;
   }
   const resetHtml = () => `<div class="foot"><button class="btn ghost" id="reset">Start over</button></div>`;
 
@@ -495,10 +495,13 @@ const KEY = "antwerp-film-picker.v1";
     if (dr) { S.dec[dr.dataset.drop] = "skip"; delete S.sel[dr.dataset.drop]; save(); renderPicks(); renderDeck(); toast("Removed"); return; }
     const inf = t.closest("[data-info]"); if (inf) { openSheet(byId[inf.dataset.info], false); return; }
     if (t.closest("[data-go]")) { setView("swipe"); return; }
-    if (t.closest(".addAllBtn")) {
-      for (const f of liked()) for (const sc of f.screenings) if (evening(sc)) { const arr = S.sel[f.id] ||= []; if (!arr.includes(sk(sc))) arr.push(sk(sc)); }
-      save(); renderPicks(); downloadIcs(); return;
+    if (t.closest(".selAllBtn")) {
+      let added = 0;
+      for (const f of liked()) for (const sc of f.screenings) if (evening(sc)) { const arr = S.sel[f.id] ||= []; if (!arr.includes(sk(sc))) { arr.push(sk(sc)); added++; } }
+      const y = $("#picksView").scrollTop; save(); renderPicks(); $("#picksView").scrollTop = y;
+      toast(added ? `${added} screening${added === 1 ? "" : "s"} selected` : "All evening screenings already selected"); return;
     }
+    if (t.closest(".addAllBtn")) { downloadIcs(); return; }
     if (t.closest("#copyWa")) { copyWa(); return; }
     const r = t.closest("#reset");
     if (r) {
