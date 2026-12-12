@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Film picker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0d0b0a;--panel:#191513;--line:#2c2522;--ink:#f3ebdf;--mute:#a59a8c;--acc:#e8543f;--yes:#54c98a;--no:#ff5f5f;--r:22px;--serif:"Fraunces",Georgia,serif;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--sans);overflow:hidden;overscroll-behavior:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+a{color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#app{height:100dvh;display:flex;flex-direction:column;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);max-width:560px;margin:0 auto}
+header{display:flex;align-items:center;gap:10px;padding:10px 16px 6px}
+header h1{font:700 22px/1 var(--serif);margin:0;flex:1;letter-spacing:-.01em}
+.tabs{display:flex;background:var(--panel);border-radius:999px;padding:4px}
+.tabs button{height:36px;padding:0 14px;border-radius:999px;font-size:14px;font-weight:600;color:var(--mute);display:flex;align-items:center;gap:6px}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg)}
+.count{min-width:20px;height:20px;border-radius:10px;background:var(--acc);color:#fff;font-size:12px;display:inline-grid;place-items:center;padding:0 6px}
+.filters{display:flex;gap:8px;overflow-x:auto;padding:6px 16px 8px;scrollbar-width:none}
+.filters::-webkit-scrollbar{display:none}
+.chip{flex:none;height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--line);font-size:14px;color:var(--mute);white-space:nowrap}
+.chip[aria-pressed=true]{border-color:var(--acc);color:var(--ink);background:color-mix(in srgb,var(--acc) 22%,transparent)}
+.sep{flex:none;width:1px;background:var(--line);margin:6px 2px}
+.status{display:flex;justify-content:space-between;padding:0 18px 6px;font-size:13px;color:var(--mute)}
+</style>
+<div id="app">
+<header>
+  <h1>Film picker</h1>
+  <div class="tabs" role="tablist">
+    <button role="tab" id="tabSwipe" aria-selected="true">Swipe</button>
+    <button role="tab" id="tabPicks" aria-selected="false">My picks <span class="count" id="pickCount">0</span></button>
+  </div>
+</header>
+
+<style>
+#swipeView{flex:1;display:flex;flex-direction:column;min-height:0}
+#stack{position:relative;flex:1;margin:4px 16px 0;min-height:0}
+.card{position:absolute;inset:0;border-radius:var(--r);background:var(--panel);overflow:hidden;display:flex;flex-direction:column;box-shadow:0 18px 50px rgba(0,0,0,.55);touch-action:none;user-select:none;-webkit-user-select:none;will-change:transform;transform-origin:50% 90%}
+.card.back{transform:translate3d(0,12px,0) scale(.95);opacity:.6;pointer-events:none}
+.poster{position:relative;flex:1;min-height:150px;overflow:hidden}
+.poster img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.poster .gt{position:absolute;left:20px;right:20px;bottom:18px;font:700 clamp(34px,10vw,52px)/1.02 var(--serif);letter-spacing:-.02em;text-wrap:balance;text-shadow:0 2px 20px rgba(0,0,0,.35)}
+.poster .grain{position:absolute;inset:0;opacity:.18;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.poster::after{content:"";position:absolute;inset:auto 0 0;height:40%;background:linear-gradient(transparent,rgba(25,21,19,.9))}
+.trailer{position:absolute;inset:0;z-index:2;display:grid;place-content:center;justify-items:center;gap:10px;text-align:center;background:rgba(10,8,7,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);opacity:0;pointer-events:none;transition:opacity .25s}
+.card.flip .trailer{opacity:1;pointer-events:auto}
+.card.flip .flipcue{display:none}
+.trailer.has{place-content:center stretch;background:rgba(0,0,0,.92)}
+.play{width:84px;height:84px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font-size:32px;text-decoration:none;padding-left:6px;box-shadow:0 10px 30px rgba(232,84,63,.45)}
+.tv{width:100%;aspect-ratio:16/9;background:#000}.tv iframe{width:100%;height:100%;border:0;display:block}
+.back{height:44px;padding:0 18px;border-radius:999px;border:1px solid rgba(255,255,255,.25);font-size:14px;font-weight:600}
+.trailer b{font:700 22px/1.1 var(--serif)}
+.trailer span{font-size:13px;color:var(--mute);padding:0 24px}
+.flipcue{position:absolute;top:14px;right:14px;z-index:3;font-size:12px;font-weight:600;padding:5px 10px;border-radius:999px;background:rgba(0,0,0,.45)}
+.sect{position:absolute;top:14px;left:14px;z-index:2;font-size:12px;font-weight:600;padding:5px 10px;border-radius:999px;background:rgba(0,0,0,.45);backdrop-filter:blur(6px)}
+.info{padding:12px 18px 16px;display:grid;gap:8px}
+.info h2{margin:0;font:700 26px/1.08 var(--serif)}
+.meta{color:var(--mute);font-size:14px}
+.badges{display:flex;flex-wrap:wrap;gap:6px}
+.badge{font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;border:1px solid var(--line);color:var(--ink)}
+.badge.hot{border-color:var(--acc);color:#ffb3a7}
+.syn{margin:0;font-size:15px;color:#d9cfc2;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.when{font-size:14px;font-weight:600}
+.stamp{position:absolute;top:28px;z-index:3;font:700 30px/1 var(--sans);padding:8px 14px;border:4px solid;border-radius:12px;opacity:0;pointer-events:none;letter-spacing:.02em}
+.stamp.yes{left:22px;color:var(--yes);transform:rotate(-14deg)}
+.stamp.no{right:22px;color:var(--no);transform:rotate(14deg)}
+.empty{position:absolute;inset:0;display:grid;place-content:center;text-align:center;gap:14px;padding:24px;border:1px dashed var(--line);border-radius:var(--r)}
+.empty h2{font:700 30px/1.1 var(--serif);margin:0}
+.empty p{margin:0;color:var(--mute)}
+.btn{height:48px;padding:0 22px;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn.acc{background:var(--acc);color:#fff}
+.controls{display:flex;justify-content:center;align-items:center;gap:16px;padding:14px 16px 12px}
+.cbtn{border-radius:50%;display:grid;place-items:center;background:var(--panel);border:1px solid var(--line);transition:transform .15s}
+.cbtn:active{transform:scale(.9)}
+.cbtn.big{width:70px;height:70px;font-size:28px}
+.cbtn.sm{width:52px;height:52px;font-size:20px;color:var(--mute)}
+.cbtn.no{color:var(--no)}.cbtn.yes{color:var(--yes)}
+.cbtn:disabled{opacity:.35}
+</style>
+<div id="swipeView">
+  <div class="filters" id="filters"></div>
+  <div class="status"><span id="progress">–</span><span id="pickLine">0 picks</span></div>
+  <div id="stack"></div>
+  <div class="controls">
+    <button class="cbtn sm" id="bUndo" aria-label="Undo">↶</button>
+    <button class="cbtn big no" id="bNo" aria-label="Skip">✕</button>
+    <button class="cbtn sm" id="bInfo" aria-label="Details">ⓘ</button>
+    <button class="cbtn big yes" id="bYes" aria-label="Interested">✓</button>
+  </div>
+</div>
+
+<style>
+#picksView{flex:1;overflow-y:auto;padding:6px 16px 40px;display:none;-webkit-overflow-scrolling:touch}
+.row{display:flex;align-items:center;gap:12px;justify-content:space-between;padding:10px 0}
+.toggle{display:flex;align-items:center;gap:10px;font-size:15px;min-height:44px}
+.sw{width:50px;height:30px;border-radius:15px;background:var(--line);position:relative;flex:none;transition:background .2s}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:var(--ink);transition:transform .2s}
+.toggle[aria-checked=true] .sw{background:var(--acc)}
+.toggle[aria-checked=true] .sw::after{transform:translateX(20px)}
+.film{background:var(--panel);border-radius:18px;padding:14px 14px 10px;margin:10px 0}
+.film h3{margin:0;font:700 21px/1.15 var(--serif)}
+.film .top{display:flex;gap:10px;align-items:flex-start}
+.film .top>div{flex:1}
+.x{width:40px;height:40px;border-radius:50%;color:var(--mute);font-size:18px;flex:none}
+.day{margin-top:10px}
+.day b{display:block;font-size:13px;color:var(--mute);font-weight:600;margin-bottom:6px}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pill{min-height:44px;padding:6px 14px;border-radius:14px;border:1px solid var(--line);font-size:14px;text-align:left;line-height:1.25}
+.pill small{display:block;font-size:12px;color:var(--mute)}
+.pill[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.pill[aria-pressed=true] small{color:#ffe1db}
+.pill:disabled{opacity:.35;text-decoration:line-through}
+.night.has{outline:1px solid color-mix(in srgb,var(--acc) 60%,transparent)}
+h2.sh{font:700 26px/1.1 var(--serif);margin:28px 0 4px}
+.hint{color:var(--mute);font-size:14px;margin:0 0 8px}
+.ev{background:var(--panel);border-radius:18px;padding:14px;margin:10px 0;display:grid;gap:10px}
+.ev .d{font-size:13px;color:var(--acc);font-weight:700}
+.ev .t{font:700 19px/1.2 var(--serif)}
+.ev ul{margin:0;padding:0;list-style:none;font-size:14px;color:#d9cfc2}
+.actions{display:grid;gap:10px;margin-top:16px}
+.foot{display:flex;justify-content:center;margin-top:30px}
+.nopicks{text-align:center;color:var(--mute);padding:50px 10px;display:grid;gap:16px;justify-items:center}
+.nopicks h2{color:var(--ink);font:700 28px/1.1 var(--serif);margin:0}
+</style>
+<div id="picksView"></div>
+</div>
+
+<style>
+#scrim{position:fixed;inset:0;background:rgba(0,0,0,.6);opacity:0;pointer-events:none;transition:opacity .25s;z-index:10}
+#scrim.on{opacity:1;pointer-events:auto}
+#sheet{position:fixed;left:0;right:0;bottom:0;max-width:560px;margin:0 auto;max-height:88dvh;background:#1d1816;border-radius:24px 24px 0 0;z-index:11;transform:translate3d(0,105%,0);transition:transform .32s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;padding-bottom:env(safe-area-inset-bottom)}
+#sheet.on{transform:none}
+.grab{width:44px;height:5px;border-radius:3px;background:var(--line);margin:10px auto 0;flex:none}
+.sbody{overflow-y:auto;padding:12px 20px 18px}
+.sbody h2{font:700 30px/1.08 var(--serif);margin:4px 0 6px}
+.dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:14px;margin:14px 0}
+.dl dt{color:var(--mute)}.dl dd{margin:0}
+.links{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 14px}
+.links a{height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);display:inline-flex;align-items:center;text-decoration:none;font-size:14px;font-weight:600}
+.slist{list-style:none;margin:0;padding:0;font-size:14px}
+.slist li{display:flex;gap:10px;padding:9px 0;border-top:1px solid var(--line)}
+.slist li span:first-child{width:92px;flex:none;color:var(--mute)}
+.slist li.so{opacity:.45;text-decoration:line-through}
+.sact{display:flex;gap:10px;padding:12px 20px;border-top:1px solid var(--line)}
+.sact .btn{flex:1}
+#toast{position:fixed;left:50%;bottom:calc(30px + env(safe-area-inset-bottom));transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-weight:600;font-size:14px;opacity:0;transition:.25s;z-index:20;pointer-events:none}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+</style>
+<div id="scrim"></div>
+<div id="sheet" role="dialog" aria-modal="true" aria-label="Film details">
+  <div class="grab"></div>
+  <div class="sbody" id="sbody"></div>
+  <div class="sact" id="sact"></div>
+</div>
+<div id="toast" role="status"></div>
+
+<script type="text/plain" id="app-js">
+const FILMS = window.__FILMS || [];
+
+const SECTIONS = ["New release", "Classic & repertory", "Series", "Special event"];
+const CINEMAS = ["Cartoon's", "Lumière", "De Cinema"];
+const HOT = /last chance|sold out|q&a|lecture|35mm|70mm|one night/i;
+const FOOTER = "Free with Cineville: book with the Cineville rate + your pass number.";
+const KEY = "antwerp-film-picker.v1";
+
+{
+  const $ = s => document.querySelector(s);
+  const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const DAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+  const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  const parts = d => d.split("-").map(Number);
+  const dayLabel = d => { const [y, m, dd] = parts(d); return `${DAYS[new Date(Date.UTC(y, m - 1, dd)).getUTCDay()]} ${dd} ${MONTHS[m - 1]}`; };
+  const sk = s => `${s.date}T${s.time}|${s.cinema}`;
+  const byId = Object.fromEntries(FILMS.map(f => [f.id, f]));
+  const ytId = u => (String(u || "").match(/(?:youtu\.be\/|[?&]v=|embed\/|shorts\/)([\w-]{11})/) || [])[1];
+  function flip(el, f) {
+    const on = el.classList.toggle("flip"), tv = el.querySelector(".tv");
+    if (tv) tv.innerHTML = on ? `<iframe src="https://www.youtube-nocookie.com/embed/${ytId(f.trailerUrl)}?autoplay=1&playsinline=1&rel=0&modestbranding=1" title="Trailer" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>` : "";
+  }
+  const trailer = f => f.trailerUrl || `https://www.youtube.com/results?search_query=${encodeURIComponent(f.title + " " + f.director + " trailer")}`;
+  const imdb = f => f.imdbUrl || `https://www.imdb.com/find/?q=${encodeURIComponent(f.title + " " + f.year)}`;
+
+  /* ---------- state ---------- */
+  const fresh = () => ({ dec: {}, hist: [], sel: {}, fS: [], fC: [], view: "swipe", night: false });
+  let S = fresh();
+  try { const raw = localStorage.getItem(KEY); if (raw) S = Object.assign(fresh(), JSON.parse(raw)); } catch (e) {}
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+
+  const filtered = () => FILMS.filter(f =>
+    (!S.fS.length || S.fS.includes(f.section)) &&
+    (!S.fC.length || f.screenings.some(s => S.fC.includes(s.cinema))));
+  const deck = () => filtered().filter(f => !S.dec[f.id]);
+  const liked = () => FILMS.filter(f => S.dec[f.id] === "like");
+
+  function summary(f) {
+    const cs = CINEMAS.filter(c => f.screenings.some(s => s.cinema === c));
+    f.screenings.forEach(s => { if (!cs.includes(s.cinema)) cs.push(s.cinema); });
+    const ds = f.screenings.map(s => s.date).sort();
+    if (!ds.length) return "No screenings yet";
+    const [, m1, d1] = parts(ds[0]), [, m2, d2] = parts(ds[ds.length - 1]);
+    let range = ds[0] === ds[ds.length - 1] ? `${d1} ${MONTHS[m1 - 1]}`
+      : m1 === m2 ? `${d1}–${d2} ${MONTHS[m1 - 1]}` : `${d1} ${MONTHS[m1 - 1]} – ${d2} ${MONTHS[m2 - 1]}`;
+    return `${cs.join(" & ")} · ${range}`;
+  }
+  const metaLine = f => [f.director, f.year, f.runtime ? f.runtime + " min" : ""].filter(Boolean).join(" · ");
+  function hash(s) { let h = 2166136261; for (const c of s) { h ^= c.codePointAt(0); h = Math.imul(h, 16777619); } return h >>> 0; }
+  function gradient(f) {
+    const h = hash(f.title), a = h % 360, b = (a + 35 + (h >> 9) % 60) % 360;
+    return `radial-gradient(120% 90% at 15% 10%,hsl(${a} 62% 46%),transparent 62%),radial-gradient(90% 80% at 95% 60%,hsl(${b} 55% 32%),transparent 70%),linear-gradient(165deg,hsl(${a} 35% 18%),hsl(${b} 40% 7%))`;
+  }
+  const badgesHtml = f => (f.badges || []).map(b => `<span class="badge${HOT.test(b) ? " hot" : ""}">${esc(b)}</span>`).join("");
+
+  /* ---------- filters ---------- */
+  function renderFilters() {
+    const chip = (grp, v) => `<button class="chip" data-g="${grp}" data-v="${esc(v)}" aria-pressed="${S[grp].includes(v)}">${esc(v)}</button>`;
+    $("#filters").innerHTML =
+      `<button class="chip" data-g="all" aria-pressed="${!S.fS.length && !S.fC.length}">All</button>` +
+      SECTIONS.filter(s => FILMS.some(f => f.section === s)).map(s => chip("fS", s)).join("") +
+      `<span class="sep"></span>` + CINEMAS.map(c => chip("fC", c)).join("");
+  }
+  $("#filters").addEventListener("click", e => {
+    const b = e.target.closest(".chip"); if (!b) return;
+    if (b.dataset.g === "all") { S.fS = []; S.fC = []; }
+    else { const arr = S[b.dataset.g], v = b.dataset.v, i = arr.indexOf(v); i < 0 ? arr.push(v) : arr.splice(i, 1); }
+    save(); renderFilters(); renderDeck();
+  });
+
+  /* ---------- deck ---------- */
+  function cardHtml(f, back) {
+    const img = f.posterUrl ? `<img src="${esc(f.posterUrl)}" alt="" onerror="this.remove()">` : "";
+    return `<article class="card${back ? " back" : ""}" data-id="${esc(f.id)}">
+      <div class="poster" style="background:${gradient(f)}">
+        <span class="grain"></span><div class="gt">${esc(f.title)}</div>${img}
+        <span class="sect">${esc(f.section)}</span><span class="flipcue">▶ Tap for trailer</span>
+        ${ytId(f.trailerUrl)
+          ? `<div class="trailer has"><div class="tv"></div><button class="back">Back to poster</button></div>`
+          : `<div class="trailer"><a class="play" href="${esc(trailer(f))}" target="_blank" rel="noopener" aria-label="Find trailer for ${esc(f.title)}">▶</a>
+          <b>${esc(f.title)} — trailer</b><span>No trailer link yet: this searches YouTube</span><button class="back">Back to poster</button></div>`}
+      </div>
+      <div class="stamp yes">✓ YES</div><div class="stamp no">✕ SKIP</div>
+      <div class="info">
+        <h2>${esc(f.title)}</h2>
+        <div class="meta">${esc(metaLine(f))}</div>
+        ${f.badges?.length ? `<div class="badges">${badgesHtml(f)}</div>` : ""}
+        <p class="syn">${esc(f.synopsis)}</p>
+        <div class="when">📍 ${esc(summary(f))}</div>
+      </div></article>`;
+  }
+  let busy = false;
+  function renderDeck(undoFrom) {
+    const all = filtered(), d = deck(), done = all.length - d.length;
+    $("#progress").textContent = all.length ? `${Math.min(done + 1, all.length)} / ${all.length}` : "0 / 0";
+    const n = liked().length;
+    $("#pickLine").textContent = `${n} pick${n === 1 ? "" : "s"}`;
+    $("#pickCount").textContent = n;
+    $("#bUndo").disabled = !S.hist.length;
+    ["#bNo", "#bYes", "#bInfo"].forEach(s => $(s).disabled = !d.length);
+    const st = $("#stack");
+    if (!d.length) {
+      const hidden = FILMS.filter(f => !S.dec[f.id]).length;
+      st.innerHTML = `<div class="empty"><h2>That's the lot</h2>
+        <p>${n ? `You kept ${n} film${n === 1 ? "" : "s"}. Time to choose screenings.` : "Nothing kept this round."}</p>
+        ${n ? `<button class="btn acc" data-go="picks">Choose screenings</button>` : ""}
+        ${hidden ? `<button class="btn ghost" data-go="clear">Clear filters (${hidden} more)</button>` : ""}</div>`;
+      return;
+    }
+    st.innerHTML = (d[1] ? cardHtml(d[1], true) : "") + cardHtml(d[0], false);
+    const top = st.querySelector(".card:not(.back)");
+    attach(top, d[0]);
+    if (undoFrom) {
+      const x = undoFrom === "like" ? 1 : -1;
+      top.style.transition = "none";
+      top.style.transform = `translate3d(${x * innerWidth * 1.2}px,-40px,0) rotate(${x * 25}deg)`;
+      top.getBoundingClientRect();
+      top.style.transition = "transform .4s cubic-bezier(.2,.8,.2,1)";
+      top.style.transform = "";
+    }
+  }
+  $("#stack").addEventListener("click", e => {
+    const g = e.target.closest("[data-go]"); if (!g) return;
+    if (g.dataset.go === "picks") setView("picks");
+    else { S.fS = []; S.fC = []; save(); renderFilters(); renderDeck(); }
+  });
+
+  function attach(el, f) {
+    el.querySelector(".back").addEventListener("click", () => flip(el, f));
+    const yes = el.querySelector(".stamp.yes"), no = el.querySelector(".stamp.no");
+    const back = el.parentNode.querySelector(".card.back");
+    let sx = 0, sy = 0, dx = 0, dy = 0, t0 = 0, on = false, raf = 0;
+    const paint = () => {
+      raf = 0;
+      el.style.transform = `translate3d(${dx}px,${dy}px,0) rotate(${dx * 0.06}deg)`;
+      yes.style.opacity = Math.max(0, Math.min(1, dx / 100));
+      no.style.opacity = Math.max(0, Math.min(1, -dx / 100));
+      if (back) { const p = Math.min(1, Math.hypot(dx, dy) / 160); back.style.transform = `translate3d(0,${12 - 12 * p}px,0) scale(${.95 + .05 * p})`; back.style.opacity = .6 + .4 * p; }
+    };
+    el.addEventListener("pointerdown", e => {
+      if (busy || e.button > 0 || e.target.closest("a,button,iframe")) return;
+      on = true; sx = e.clientX; sy = e.clientY; dx = dy = 0; t0 = performance.now();
+      el.setPointerCapture(e.pointerId); el.style.transition = "none"; if (back) back.style.transition = "none";
+    });
+    el.addEventListener("pointermove", e => {
+      if (!on) return; dx = e.clientX - sx; dy = e.clientY - sy;
+      if (!raf) raf = requestAnimationFrame(paint);
+    });
+    const end = () => {
+      if (!on) return; on = false;
+      const dt = Math.max(1, performance.now() - t0), vx = dx / dt, vy = dy / dt;
+      if (dx > 110 || (dx > 40 && vx > .5)) return fly(el, "like", dy);
+      if (dx < -110 || (dx < -40 && vx < -.5)) return fly(el, "skip", dy);
+      const up = (dy < -90 || (dy < -40 && vy < -.5)) && Math.abs(dy) > Math.abs(dx);
+      const tap = Math.hypot(dx, dy) < 8 && dt < 400;
+      snap(el, back);
+      if (up) openSheet(f, true);
+      else if (tap) flip(el, f);
+    };
+    el.addEventListener("pointerup", end);
+    el.addEventListener("pointercancel", () => { on = false; snap(el, back); });
+  }
+  function snap(el, back) {
+    el.style.transition = "transform .35s cubic-bezier(.2,.9,.3,1.2)";
+    el.style.transform = "";
+    el.querySelectorAll(".stamp").forEach(s => { s.style.transition = "opacity .2s"; s.style.opacity = 0; });
+    if (back) { back.style.transition = "transform .3s, opacity .3s"; back.style.transform = ""; back.style.opacity = ""; }
+  }
+  function fly(el, dir, dy = 0) {
+    if (busy) return; busy = true;
+    const tv = el.querySelector(".tv"); if (tv) tv.innerHTML = "";
+    const x = dir === "like" ? 1 : -1;
+    el.querySelector(dir === "like" ? ".stamp.yes" : ".stamp.no").style.opacity = 1;
+    const back = el.parentNode.querySelector(".card.back");
+    if (back) { back.style.transition = "transform .3s, opacity .3s"; back.style.transform = "none"; back.style.opacity = 1; }
+    el.style.transition = "transform .32s cubic-bezier(.3,.6,.4,1), opacity .32s";
+    el.style.transform = `translate3d(${x * innerWidth * 1.3}px,${dy + 40}px,0) rotate(${x * 28}deg)`;
+    el.style.opacity = 0;
+    setTimeout(() => { busy = false; decide(el.dataset.id, dir); }, 300);
+  }
+  function decide(id, dir) {
+    S.dec[id] = dir; S.hist.push(id); save(); renderDeck();
+  }
+  const topCard = () => $("#stack .card:not(.back)");
+  function swipeBtn(dir) { const c = topCard(); if (c) fly(c, dir); }
+  function undo() {
+    if (busy || !S.hist.length) return;
+    const id = S.hist.pop(), dir = S.dec[id]; delete S.dec[id];
+    if (!filtered().some(f => f.id === id)) { S.fS = []; S.fC = []; renderFilters(); }
+    save(); renderDeck(dir); toast("Undone");
+  }
+  $("#bNo").onclick = () => swipeBtn("skip");
+  $("#bYes").onclick = () => swipeBtn("like");
+  $("#bInfo").onclick = () => { const d = deck(); if (d[0]) openSheet(d[0], true); };
+  $("#bUndo").onclick = undo;
+
+  /* ---------- details sheet ---------- */
+  let sheetFilm = null;
+  function openSheet(f, fromDeck) {
+    sheetFilm = f;
+    const rows = [["Director", f.director], ["Country", f.country], ["Year", f.year], ["Runtime", f.runtime ? f.runtime + " min" : "TBC"], ["Genre", f.genre], ["Cast", f.cast], ["Section", f.section]];
+    const scr = [...f.screenings].sort((a, b) => sk(a) < sk(b) ? -1 : 1);
+    $("#sbody").innerHTML = `
+      <h2>${esc(f.title)}</h2>
+      <div class="badges">${badgesHtml(f)}</div>
+      <p style="color:#d9cfc2;margin:12px 0 0">${esc(f.synopsis)}</p>
+      <dl class="dl">${rows.map(([k, v]) => `<dt>${k}</dt><dd>${esc(v || "—")}</dd>`).join("")}</dl>
+      <div class="links"><a href="${esc(trailer(f))}" target="_blank" rel="noopener">▶ Trailer</a><a href="${esc(imdb(f))}" target="_blank" rel="noopener">🎞️ IMDb</a>${f.cinemaUrl ? `<a href="${esc(f.cinemaUrl)}" target="_blank" rel="noopener">🔗 Cinema page</a>` : ""}</div>
+      <ul class="slist">${scr.map(s => `<li class="${s.soldOut ? "so" : ""}"><span>${dayLabel(s.date)}</span><span><b>${esc(s.time)}</b> · ${esc(s.cinema)}${s.note ? ` · ${esc(s.note)}` : ""}${s.soldOut ? " · sold out" : ""}</span></li>`).join("")}</ul>`;
+    $("#sact").innerHTML = fromDeck
+      ? `<button class="btn ghost" data-a="skip">✕ Skip</button><button class="btn acc" data-a="like">✓ Interested</button>`
+      : `<button class="btn ghost" data-a="close">Close</button>`;
+    $("#sbody").scrollTop = 0;
+    $("#scrim").classList.add("on"); $("#sheet").classList.add("on");
+  }
+  function closeSheet() { $("#scrim").classList.remove("on"); $("#sheet").classList.remove("on"); sheetFilm = null; }
+  const sheetOpen = () => $("#sheet").classList.contains("on");
+  $("#scrim").onclick = closeSheet;
+  $("#sact").addEventListener("click", e => {
+    const a = e.target.closest("[data-a]")?.dataset.a; if (!a) return;
+    closeSheet(); if (a !== "close") setTimeout(() => swipeBtn(a), 180);
+  });
+  { // drag the grab area down to close
+    let y0 = null; const g = $(".grab");
+    $("#sheet").addEventListener("touchstart", e => { if ($("#sbody").scrollTop <= 0) y0 = e.touches[0].clientY; }, { passive: true });
+    $("#sheet").addEventListener("touchend", e => { if (y0 !== null && e.changedTouches[0].clientY - y0 > 90) closeSheet(); y0 = null; });
+    g.onclick = closeSheet;
+  }
+
+  /* ---------- picks ---------- */
+  const isSel = (f, s) => (S.sel[f.id] || []).includes(sk(s));
+  function pill(f, s, withTitle) {
+    return `<button class="pill" data-f="${esc(f.id)}" data-k="${esc(sk(s))}" aria-pressed="${isSel(f, s)}" ${s.soldOut ? "disabled" : ""}>
+      <b>${esc(s.time)}</b> ${withTitle ? esc(f.title) + " · " : ""}${esc(s.cinema)}
+      ${s.note || s.soldOut ? `<small>${esc([s.note, s.soldOut ? "Sold out" : ""].filter(Boolean).join(" · "))}</small>` : ""}</button>`;
+  }
+  const groupBy = (arr, fn) => arr.reduce((m, x) => ((m[fn(x)] ||= []).push(x), m), {});
+
+  function nights() {
+    const items = [];
+    for (const f of liked()) for (const s of f.screenings) if (isSel(f, s) && !s.soldOut) items.push({ f, s });
+    const g = groupBy(items, x => x.s.date);
+    return Object.keys(g).sort().map(date => {
+      const list = g[date].sort((a, b) => a.s.time.localeCompare(b.s.time));
+      const titles = [...new Set(list.map(x => x.f.title))];
+      const [y, m, d] = parts(date), [hh, mm] = list[0].s.time.split(":").map(Number);
+      const start = new Date(Date.UTC(y, m - 1, d, hh, mm)), end = new Date(start.getTime() + 45 * 60000);
+      const stamp = t => t.toISOString().slice(0, 16).replace(/[-:]/g, "") + "00";
+      const desc = list.map(({ f, s }) =>
+        `${s.time} ${f.title} — ${s.cinema}${s.note ? ` (${s.note})` : ""}\n🎞️ ${imdb(f)}\n🔗 ${f.cinemaUrl || ""}`).join("\n\n") + "\n\n" + FOOTER;
+      return { date, list, title: "🎬 " + titles.join(" · "), start: stamp(start), end: stamp(end), desc, uid: `night-${date}-${hash(titles.join("|")).toString(36)}@antwerp-film-picker` };
+    });
+  }
+  const gcal = n => "https://calendar.google.com/calendar/render?action=TEMPLATE" +
+    `&text=${encodeURIComponent(n.title)}&dates=${n.start}/${n.end}&ctz=Europe%2FBrussels` +
+    `&details=${encodeURIComponent(n.desc)}&location=${encodeURIComponent("Antwerpen")}`;
+
+  function renderPicks() {
+    const L = liked(), v = $("#picksView");
+    if (!L.length) {
+      v.innerHTML = `<div class="nopicks"><h2>No picks yet</h2><p>Swipe right on the films you fancy and they'll land here.</p><button class="btn acc" data-go="swipe">Start swiping</button></div>${resetHtml()}`;
+      return;
+    }
+    let body;
+    if (S.night) {
+      const all = []; L.forEach(f => f.screenings.forEach(s => all.push({ f, s })));
+      const g = groupBy(all, x => x.s.date);
+      body = Object.keys(g).sort().map(date => {
+        const list = g[date].sort((a, b) => a.s.time.localeCompare(b.s.time));
+        const has = list.some(x => isSel(x.f, x.s));
+        return `<div class="film night${has ? " has" : ""}"><h3>${dayLabel(date)}</h3><div class="day"><div class="pills">${list.map(x => pill(x.f, x.s, true)).join("")}</div></div></div>`;
+      }).join("");
+    } else {
+      body = L.map(f => {
+        const g = groupBy([...f.screenings].sort((a, b) => sk(a) < sk(b) ? -1 : 1), s => s.date);
+        return `<div class="film"><div class="top"><div><h3><button data-info="${esc(f.id)}" style="padding:0;text-align:left">${esc(f.title)}</button></h3><div class="meta">${esc(metaLine(f))}</div></div>
+          <button class="x" data-drop="${esc(f.id)}" aria-label="Remove ${esc(f.title)}">✕</button></div>
+          ${Object.keys(g).map(d => `<div class="day"><b>${dayLabel(d)}</b><div class="pills">${g[d].map(s => pill(f, s)).join("")}</div></div>`).join("")}</div>`;
+      }).join("");
+    }
+    const N = nights();
+    const evs = N.length ? `<h2 class="sh">Your nights</h2><p class="hint">Picks on the same night are merged into one event. Choose your “Cinema” calendar in the Google dialog.</p>` +
+      N.map(n => `<div class="ev"><div class="d">${dayLabel(n.date)} · ${n.list[0].s.time}</div><div class="t">${esc(n.title)}</div>
+        <ul>${n.list.map(({ f, s }) => `<li>${esc(s.time)} ${esc(f.title)} — ${esc(s.cinema)}</li>`).join("")}</ul>
+        <a class="btn ghost" href="${esc(gcal(n))}" target="_blank" rel="noopener">Add to Google Calendar</a></div>`).join("") +
+      `<div class="actions"><button class="btn acc" id="dlIcs">Download all (.ics)</button><button class="btn ghost" id="copyWa">Copy WhatsApp message</button></div>`
+      : `<p class="hint" style="margin-top:20px">Tap a screening to choose it — your calendar events appear here.</p><div class="actions"><button class="btn ghost" id="copyWa">Copy WhatsApp message</button></div>`;
+    v.innerHTML = `<div class="row"><button class="toggle" id="nightT" role="switch" aria-checked="${S.night}"><span class="sw"></span>Show all screenings on the same night</button></div>${body}${evs}${resetHtml()}`;
+  }
+  const resetHtml = () => `<div class="foot"><button class="btn ghost" id="reset">Start over</button></div>`;
+
+  let resetArm = 0;
+  $("#picksView").addEventListener("click", e => {
+    const t = e.target;
+    const p = t.closest(".pill");
+    if (p) {
+      const arr = S.sel[p.dataset.f] ||= [], i = arr.indexOf(p.dataset.k);
+      i < 0 ? arr.push(p.dataset.k) : arr.splice(i, 1);
+      const y = $("#picksView").scrollTop; save(); renderPicks(); $("#picksView").scrollTop = y; return;
+    }
+    if (t.closest("#nightT")) { S.night = !S.night; save(); renderPicks(); return; }
+    const dr = t.closest("[data-drop]");
+    if (dr) { S.dec[dr.dataset.drop] = "skip"; delete S.sel[dr.dataset.drop]; save(); renderPicks(); renderDeck(); toast("Removed"); return; }
+    const inf = t.closest("[data-info]"); if (inf) { openSheet(byId[inf.dataset.info], false); return; }
+    if (t.closest("[data-go]")) { setView("swipe"); return; }
+    if (t.closest("#dlIcs")) { downloadIcs(); return; }
+    if (t.closest("#copyWa")) { copyWa(); return; }
+    const r = t.closest("#reset");
+    if (r) {
+      if (Date.now() - resetArm < 3000) {
+        S = Object.assign(fresh(), { view: "swipe" }); save(); renderFilters(); setView("swipe"); toast("Fresh start");
+      } else { resetArm = Date.now(); r.textContent = "Tap again to clear everything"; setTimeout(() => { if (r.isConnected) r.textContent = "Start over"; }, 3000); }
+    }
+  });
+
+  /* ---------- .ics ---------- */
+  const icsEsc = s => String(s).replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\r?\n/g, "\\n");
+  const enc = new TextEncoder();
+  function fold(line) {
+    const out = []; let cur = "", n = 0;
+    for (const ch of line) {
+      const b = enc.encode(ch).length;
+      if (n + b > 75) { out.push(cur); cur = " " + ch; n = 1 + b; } else { cur += ch; n += b; }
+    }
+    out.push(cur); return out.join("\r\n");
+  }
+  function buildIcs(N) {
+    const now = new Date().toISOString().replace(/[-:]/g, "").slice(0, 15) + "Z";
+    const L = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Antwerp Film Picker//EN", "CALSCALE:GREGORIAN", "METHOD:PUBLISH",
+      "BEGIN:VTIMEZONE", "TZID:Europe/Brussels", "X-LIC-LOCATION:Europe/Brussels",
+      "BEGIN:DAYLIGHT", "TZOFFSETFROM:+0100", "TZOFFSETTO:+0200", "TZNAME:CEST", "DTSTART:19700329T020000", "RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU", "END:DAYLIGHT",
+      "BEGIN:STANDARD", "TZOFFSETFROM:+0200", "TZOFFSETTO:+0100", "TZNAME:CET", "DTSTART:19701025T030000", "RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU", "END:STANDARD",
+      "END:VTIMEZONE"];
+    for (const n of N) L.push("BEGIN:VEVENT", `UID:${n.uid}`, `DTSTAMP:${now}`,
+      `DTSTART;TZID=Europe/Brussels:${n.start}`, `DTEND;TZID=Europe/Brussels:${n.end}`,
+      `SUMMARY:${icsEsc(n.title)}`, `LOCATION:${icsEsc("Antwerpen")}`, `DESCRIPTION:${icsEsc(n.desc)}`,
+      "TRANSP:TRANSPARENT", "STATUS:CONFIRMED", "END:VEVENT");
+    L.push("END:VCALENDAR");
+    return L.map(fold).join("\r\n") + "\r\n";
+  }
+  let dl = null;
+  try { window.claude?.use?.("downloads").then(x => { dl = x; }).catch(() => {}); } catch (e) {}
+  async function downloadIcs() {
+    const N = nights(); if (!N.length) return;
+    const data = buildIcs(N), filename = `cinema-picks-${N[0].date}.ics`;
+    if (dl) {
+      try { await dl.save({ filename, data }); toast("Saved"); return; } catch (e) { if (e?.name === "AbortError" || /declin|cancel/i.test(e?.message || "")) return; }
+    }
+    try {
+      const url = URL.createObjectURL(new Blob([data], { type: "text/calendar;charset=utf-8" }));
+      const a = Object.assign(document.createElement("a"), { href: url, download: filename });
+      document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 4000);
+    } catch (e) { toast("Download blocked here — use the Google buttons"); }
+  }
+
+  /* ---------- WhatsApp ---------- */
+  function waText() {
+    const N = nights();
+    let t = "🎬 My cinema picks\n";
+    if (N.length) N.forEach(n => { t += `\n*${dayLabel(n.date)}*\n` + n.list.map(({ f, s }) => `${s.time} ${f.title} — ${s.cinema}${s.note ? ` (${s.note})` : ""}`).join("\n") + "\n"; });
+    else liked().forEach(f => { t += `\n*${f.title}* (${f.director}, ${f.year})\n${summary(f)}\n`; });
+    return t + "\nWho's in? 🍿";
+  }
+  async function copyWa() {
+    const t = waText();
+    try { await navigator.clipboard.writeText(t); toast("Copied — paste it in WhatsApp"); }
+    catch (e) {
+      const ta = Object.assign(document.createElement("textarea"), { value: t }); ta.style.cssText = "position:fixed;opacity:0";
+      document.body.appendChild(ta); ta.select();
+      let ok = false; try { ok = document.execCommand("copy"); } catch (_) {}
+      ta.remove(); toast(ok ? "Copied — paste it in WhatsApp" : "Couldn't copy here");
+    }
+  }
+
+  /* ---------- views, toast, keys ---------- */
+  function setView(v) {
+    S.view = v; save();
+    $("#swipeView").style.display = v === "swipe" ? "flex" : "none";
+    $("#picksView").style.display = v === "picks" ? "block" : "none";
+    $("#tabSwipe").setAttribute("aria-selected", v === "swipe");
+    $("#tabPicks").setAttribute("aria-selected", v === "picks");
+    if (v === "picks") { renderPicks(); $("#picksView").scrollTop = 0; } else renderDeck();
+  }
+  $("#tabSwipe").onclick = () => setView("swipe");
+  $("#tabPicks").onclick = () => setView("picks");
+  let tt;
+  function toast(m) { const el = $("#toast"); el.textContent = m; el.classList.add("on"); clearTimeout(tt); tt = setTimeout(() => el.classList.remove("on"), 1800); }
+
+  addEventListener("keydown", e => {
+    if (e.key === "Escape" && sheetOpen()) return closeSheet();
+    if (S.view !== "swipe") return;
+    if (sheetOpen()) {
+      if (e.key === "ArrowRight" || e.key === "ArrowLeft") { closeSheet(); setTimeout(() => swipeBtn(e.key === "ArrowRight" ? "like" : "skip"), 180); }
+      if (e.key === "ArrowDown") closeSheet();
+      return;
+    }
+    if (e.key === "ArrowRight") { e.preventDefault(); swipeBtn("like"); }
+    else if (e.key === "ArrowLeft") { e.preventDefault(); swipeBtn("skip"); }
+    else if (e.key === "ArrowUp") { e.preventDefault(); const d = deck(); if (d[0]) openSheet(d[0], true); }
+    else if (e.key === "Backspace" || e.key.toLowerCase() === "z") { e.preventDefault(); undo(); }
+  });
+
+  renderFilters();
+  setView(S.view === "picks" ? "picks" : "swipe");
+}
+</script>
+<script>
+fetch("films.json", { cache: "no-cache" }).then(r => r.json()).catch(() => []).then(list => {
+  window.__FILMS = Array.isArray(list) ? list : [];
+  const s = document.createElement("script");
+  s.textContent = document.getElementById("app-js").textContent;
+  document.body.appendChild(s);
+});
+</script>
+</body>
+</html>
