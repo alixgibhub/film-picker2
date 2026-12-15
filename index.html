@@ -55,7 +55,7 @@ header h1{font:700 22px/1 var(--serif);margin:0;flex:1;letter-spacing:-.01em}
 
 <style>
 #swipeView{flex:1;display:flex;flex-direction:column;min-height:0}
-#stack{position:relative;flex:1;margin:4px 16px 0;min-height:0}
+#stack{position:relative;flex:1;margin:4px 16px 0;min-height:0;touch-action:none}
 .card{position:absolute;inset:0;border-radius:var(--r);background:var(--panel);overflow:hidden;display:flex;flex-direction:column;box-shadow:0 18px 50px rgba(0,0,0,.55);touch-action:none;user-select:none;-webkit-user-select:none;will-change:transform;transform-origin:50% 90%}
 .card.back{transform:translate3d(0,12px,0) scale(.95);opacity:.6;pointer-events:none}
 .poster{position:relative;flex:1;min-height:150px;overflow:hidden}
@@ -63,7 +63,7 @@ header h1{font:700 22px/1 var(--serif);margin:0;flex:1;letter-spacing:-.01em}
 .poster .gt{position:absolute;left:20px;right:20px;bottom:18px;font:700 clamp(34px,10vw,52px)/1.02 var(--serif);letter-spacing:-.02em;text-wrap:balance;text-shadow:0 2px 20px rgba(0,0,0,.35)}
 .poster .grain{position:absolute;inset:0;opacity:.18;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 .poster::after{content:"";position:absolute;inset:auto 0 0;height:40%;background:linear-gradient(transparent,rgba(25,21,19,.9))}
-.trailer{position:absolute;inset:0;z-index:2;display:grid;align-content:safe center;justify-content:center;justify-items:center;gap:8px;padding:12px;overflow-y:auto;text-align:center;background:rgba(10,8,7,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);opacity:0;pointer-events:none;transition:opacity .25s}
+.trailer{position:absolute;inset:0;z-index:2;display:grid;align-content:safe center;justify-content:center;justify-items:center;gap:8px;padding:12px;overflow-y:auto;text-align:center;background:rgba(10,8,7,.9);opacity:0;pointer-events:none;transition:opacity .25s}
 .card.flip .trailer{opacity:1;pointer-events:auto}
 .card.flip .flipcue{display:none}
 .trailer.has{place-content:center stretch;background:rgba(0,0,0,.92)}
@@ -73,7 +73,7 @@ header h1{font:700 22px/1 var(--serif);margin:0;flex:1;letter-spacing:-.01em}
 .trailer b{font:700 17px/1.2 var(--serif);padding:0 16px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .trailer span{font-size:13px;color:var(--mute);padding:0 24px}
 .flipcue{position:absolute;top:14px;right:14px;z-index:3;font-size:12px;font-weight:600;padding:5px 10px;border-radius:999px;background:rgba(0,0,0,.45)}
-.sect{position:absolute;top:14px;left:14px;z-index:2;font-size:12px;font-weight:600;padding:5px 10px;border-radius:999px;background:rgba(0,0,0,.45);backdrop-filter:blur(6px)}
+.sect{position:absolute;top:14px;left:14px;z-index:2;font-size:12px;font-weight:600;padding:5px 10px;border-radius:999px;background:rgba(0,0,0,.6)}
 .info{padding:12px 18px 16px;display:grid;gap:8px}
 .info h2{margin:0;font:700 26px/1.08 var(--serif)}
 .meta{color:var(--mute);font-size:14px}
@@ -256,7 +256,7 @@ const KEY = "antwerp-film-picker.v1";
     const img = f.posterUrl ? `<img src="${esc(f.posterUrl)}" alt="" onerror="this.remove()">` : "";
     return `<article class="card${back ? " back" : ""}" data-id="${esc(f.id)}">
       <div class="poster" style="background:${gradient(f)}">
-        <span class="grain"></span><div class="gt">${esc(f.title)}</div>${img}
+        ${img ? "" : `<span class="grain"></span>`}<div class="gt">${esc(f.title)}</div>${img}
         <span class="sect">${esc(f.section)}</span><span class="flipcue">▶ Tap for trailer</span>
         ${ytId(f.trailerUrl)
           ? `<div class="trailer has"><div class="tv"></div><button class="back">Back to poster</button></div>`
@@ -320,17 +320,20 @@ const KEY = "antwerp-film-picker.v1";
       no.style.opacity = Math.max(0, Math.min(1, -dx / 100));
       if (back) { const p = Math.min(1, Math.hypot(dx, dy) / 160); back.style.transform = `translate3d(0,${12 - 12 * p}px,0) scale(${.95 + .05 * p})`; back.style.opacity = .6 + .4 * p; }
     };
+    let pid = null;
     el.addEventListener("pointerdown", e => {
-      if (busy || e.button > 0 || e.target.closest("a,button,iframe")) return;
-      on = true; sx = e.clientX; sy = e.clientY; dx = dy = 0; t0 = performance.now();
-      el.setPointerCapture(e.pointerId); el.style.transition = "none"; if (back) back.style.transition = "none";
+      if (on || busy || !e.isPrimary || e.button > 0 || e.target.closest("a,button,iframe")) return;
+      on = true; pid = e.pointerId; sx = e.clientX; sy = e.clientY; dx = dy = 0; t0 = performance.now();
+      try { el.setPointerCapture(pid); } catch (_) {}
+      el.style.transition = "none"; if (back) back.style.transition = "none";
     });
     el.addEventListener("pointermove", e => {
-      if (!on) return; dx = e.clientX - sx; dy = e.clientY - sy;
+      if (!on || e.pointerId !== pid) return; dx = e.clientX - sx; dy = e.clientY - sy;
       if (!raf) raf = requestAnimationFrame(paint);
     });
-    const end = () => {
-      if (!on) return; on = false;
+    const finish = () => { if (raf) { cancelAnimationFrame(raf); raf = 0; } pid = null; };
+    const end = e => {
+      if (!on || (e && e.pointerId !== undefined && e.pointerId !== pid)) return; on = false; finish();
       const dt = Math.max(1, performance.now() - t0), vx = dx / dt, vy = dy / dt;
       if (dx > 110 || (dx > 40 && vx > .5)) return fly(el, "like", dy);
       if (dx < -110 || (dx < -40 && vx < -.5)) return fly(el, "skip", dy);
@@ -340,9 +343,18 @@ const KEY = "antwerp-film-picker.v1";
       if (up) openSheet(f, true);
       else if (tap) flip(el, f);
     };
+    const cancel = () => { if (!on) return; on = false; finish(); snap(el, back); };
     el.addEventListener("pointerup", end);
-    el.addEventListener("pointercancel", () => { on = false; snap(el, back); });
+    el.addEventListener("pointercancel", cancel);
+    el.addEventListener("lostpointercapture", e => { if (on && e.pointerId === pid) end(); });
+    el.addEventListener("touchcancel", cancel, { passive: true });
+    el._cancelDrag = cancel;
   }
+  // safety net: never leave a card stuck mid-drag (app switch, system gesture, missed pointerup)
+  const unstick = () => { const c = topCard(); if (c && c._cancelDrag) c._cancelDrag(); };
+  addEventListener("blur", unstick);
+  document.addEventListener("visibilitychange", unstick);
+  addEventListener("pointerup", e => { const c = topCard(); if (c && c._cancelDrag && !c.contains(e.target)) setTimeout(unstick, 0); });
   function snap(el, back) {
     el.style.transition = "transform .35s cubic-bezier(.2,.9,.3,1.2)";
     el.style.transform = "";
@@ -524,7 +536,7 @@ const KEY = "antwerp-film-picker.v1";
   }
   function buildIcs(N) {
     const now = new Date().toISOString().replace(/[-:]/g, "").slice(0, 15) + "Z";
-    const L = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Antwerp Film Picker//EN", "CALSCALE:GREGORIAN", "METHOD:PUBLISH",
+    const L = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Antwerp Film Picker//EN", "CALSCALE:GREGORIAN", "METHOD:PUBLISH", "X-WR-CALNAME:Cinema picks",
       "BEGIN:VTIMEZONE", "TZID:Europe/Brussels", "X-LIC-LOCATION:Europe/Brussels",
       "BEGIN:DAYLIGHT", "TZOFFSETFROM:+0100", "TZOFFSETTO:+0200", "TZNAME:CEST", "DTSTART:19700329T020000", "RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU", "END:DAYLIGHT",
       "BEGIN:STANDARD", "TZOFFSETFROM:+0200", "TZOFFSETTO:+0100", "TZNAME:CET", "DTSTART:19701025T030000", "RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU", "END:STANDARD",
@@ -538,6 +550,7 @@ const KEY = "antwerp-film-picker.v1";
   }
   let dl = null;
   try { window.claude?.use?.("downloads").then(x => { dl = x; }).catch(() => {}); } catch (e) {}
+  const isIOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
   async function downloadIcs() {
     const N = nights(); if (!N.length) return;
     const data = buildIcs(N), filename = `cinema-picks-${N[0].date}.ics`;
@@ -546,7 +559,7 @@ const KEY = "antwerp-film-picker.v1";
     }
     try {
       const url = URL.createObjectURL(new Blob([data], { type: "text/calendar;charset=utf-8" }));
-      if (/iP(hone|ad|od)/.test(navigator.userAgent)) { location.href = url; return; }
+      if (isIOS) { URL.revokeObjectURL(url); location.href = "data:text/calendar;charset=utf-8," + encodeURIComponent(data); return; }
       const a = Object.assign(document.createElement("a"), { href: url, download: filename });
       document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 4000);
     } catch (e) { toast("Download blocked here — use the Google buttons"); }
