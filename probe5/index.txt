@@ -1,0 +1,1 @@
+ugc_show.html 200 603135 https://www.ugc.be/showingsCinemaAjaxAction!getShowingsForCinemaPage.action?cinemaId=3&date=2027-01-02&page=30007
