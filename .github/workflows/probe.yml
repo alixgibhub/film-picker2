@@ -12,14 +12,11 @@ jobs:
         with: { ref: probe }
       - name: fetch pages
         run: |
-          mkdir -p probe3
+          mkdir -p probe4
           UA="Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"
-          get(){ curl -sL -A "$UA" -H "Accept-Language: nl-BE,nl;q=0.9" -m 40 -o "probe3/$1" -w "$1 %{http_code} %{size_download} %{url_effective}\n" "$2" >> probe3/index.txt || echo "$1 FAIL" >> probe3/index.txt; }
-          get ugc_list.html "https://www.ugc.be/cinemasAjaxAction!getCinemasList.action"
-          get ugc_cinemas.js "https://www.ugc.be/js/pages/cinemas.js"
-          get ugc_cinema.js "https://www.ugc.be/js/pages/cinema.js"
-          get ugc_film.js "https://www.ugc.be/js/pages/film.js"
+          get(){ curl -sL -A "$UA" -H "Accept-Language: nl-BE,nl;q=0.9" -m 40 -o "probe4/$1" -w "$1 %{http_code} %{size_download} %{url_effective}\n" "$2" >> probe4/index.txt || echo "$1 FAIL" >> probe4/index.txt; }
+          get ugc_antw.html "https://www.ugc.be/cinema-ugc-cinema-s-antwerpen.html"
       - name: commit
         run: |
           git config user.name probe; git config user.email probe@users.noreply.github.com
-          git add probe3 && git commit -m "probe3 results" && git push
+          git add probe4 && git commit -m "probe4 results" && git push
