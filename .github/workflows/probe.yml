@@ -1,0 +1,32 @@
+name: probe
+on:
+  push:
+    branches: [probe]
+permissions:
+  contents: write
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: probe }
+      - name: fetch pages
+        run: |
+          mkdir -p probe
+          UA="Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1"
+          get(){ curl -sL -A "$UA" -m 40 -o "probe/$1" -w "$1 %{http_code} %{size_download} %{url_effective}\n" "$2" >> probe/index.txt || echo "$1 FAIL" >> probe/index.txt; }
+          get cartoons.html https://cinemacartoons.be/agenda-cinema-cartoons/
+          get lumiere.html https://www.lumiere-antwerpen.be/agenda-lumiere-antwerpen/
+          get decinema1.html https://decinema.be/aanbod/
+          get decinema2.html https://decinema.be/aanbod/page/2/
+          get kine_home.html https://kinepolis.be/nl/
+          get kine_antw.html https://kinepolis.be/nl/bioscopen/kinepolis-antwerpen/info
+          get kine_films.html "https://kinepolis.be/nl/films?complexes%5BKANT%5D=KANT"
+          get ugc_home.html https://www.ugc.be/
+          get ugc_antw.html https://www.ugc.be/nl/bioscopen/ugc-antwerpen
+          get ugc_antw2.html https://www.ugc.be/nl/cinemas/antwerpen
+          get imdb.json https://v3.sg.media-imdb.com/suggestion/x/fjord.json
+      - name: commit
+        run: |
+          git config user.name probe; git config user.email probe@users.noreply.github.com
+          git add probe && git commit -m "probe results" && git push
