@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Film picker</title>
-<meta name="version" content="3">
+<meta name="version" content="4">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="Film picker">
@@ -454,9 +454,18 @@ const KEY = "antwerp-film-picker.v1";
       return { date, list, title: "🎬 " + titles.join(" · "), start: stamp(start), end: stamp(end), desc, uid: `night-${date}-${hash(titles.join("|")).toString(36)}@antwerp-film-picker` };
     });
   }
-  const gcal = n => "https://calendar.google.com/calendar/render?action=TEMPLATE" +
-    `&text=${encodeURIComponent(n.title)}&dates=${n.start}/${n.end}&ctz=Europe%2FBrussels` +
-    `&details=${encodeURIComponent(n.desc)}&location=${encodeURIComponent("Antwerpen")}`;
+  const gcalUrl = (n, desc) => "https://calendar.google.com/calendar/render?action=TEMPLATE" +
+    `&text=${encodeURIComponent(n.title.slice(0, 250))}&dates=${n.start}/${n.end}&ctz=Europe%2FBrussels` +
+    `&details=${encodeURIComponent(desc)}&location=${encodeURIComponent("Antwerpen")}`;
+  // Very full nights make links too long for Google: drop the web links, then trim.
+  const gcal = n => {
+    let u = gcalUrl(n, n.desc); if (u.length <= 6000) return u;
+    let d = n.list.map(({ f, s }) => `${s.time} ${f.title} — ${s.cinema}`).join("\n") + "\n\n" + FOOTER;
+    while ((u = gcalUrl(n, d)).length > 6000) d = d.slice(0, Math.floor(d.length * .8));
+    return u;
+  };
+  const nightKey = n => n.uid + n.start + hash(n.desc);
+  const isAdded = n => !!(S.added || {})[nightKey(n)];
 
   const todayStr = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
   function evening(sc) {
@@ -492,12 +501,20 @@ const KEY = "antwerp-film-picker.v1";
     const evs = N.length ? `<h2 class="sh">Your nights</h2><p class="hint">Picks on the same night are merged into one event. Choose your “Cinema” calendar in the Google dialog.</p>` +
       N.map(n => `<div class="ev"><div class="d">${dayLabel(n.date)} · ${n.list[0].s.time}</div><div class="t">${esc(n.title)}</div>
         <ul>${n.list.map(({ f, s }) => `<li>${esc(s.time)} ${esc(f.title)} — ${esc(s.cinema)}</li>`).join("")}</ul>
-        <a class="btn ghost" href="${esc(gcal(n))}" target="_blank" rel="noopener">Add to Google Calendar</a></div>`).join("") +
+        <a class="btn ghost gcalBtn" data-n="${esc(nightKey(n))}" href="${esc(gcal(n))}" target="_blank" rel="noopener">${isAdded(n) ? "✓ Opened · open again" : "Add to Google Calendar"}</a></div>`).join("") +
       `<div class="actions"><button class="btn ghost" id="copyWa">Copy WhatsApp message</button></div>`
       : `<p class="hint" style="margin-top:20px">Tap a screening to choose it — your calendar events appear here.</p><div class="actions"><button class="btn ghost" id="copyWa">Copy WhatsApp message</button></div>`;
     const evN = eveningNights();
     const addTop = `<button class="btn ghost selAllBtn" style="width:100%;margin:6px 0 4px" ${evN ? "" : "disabled"}>Select all</button><p class="hint" style="text-align:center">Weekdays from 18:00, weekends all day</p>`;
-    v.innerHTML = `${addTop}<div class="row"><button class="toggle" id="nightT" role="switch" aria-checked="${S.night}"><span class="sw"></span>Show all screenings on the same night</button></div>${body}${evs}${resetHtml()}${N.length ? `<div class="addall"><button class="btn acc addAllBtn">📅 Add to calendar · ${N.length} night${N.length === 1 ? "" : "s"}</button><small>One event per evening · choose your Cinema calendar, then Add All</small></div>` : ""}`;
+    v.innerHTML = `${addTop}<div class="row"><button class="toggle" id="nightT" role="switch" aria-checked="${S.night}"><span class="sw"></span>Show all screenings on the same night</button></div>${body}${evs}${resetHtml()}${addBar(N)}`;
+  }
+  function addBar(N) {
+    if (!N.length) return "";
+    const next = N.find(n => !isAdded(n)), done = N.filter(isAdded).length;
+    const main = next
+      ? `<a class="btn acc gcalBtn" style="display:flex;align-items:center;justify-content:center;text-decoration:none" data-n="${esc(nightKey(next))}" href="${esc(gcal(next))}" target="_blank" rel="noopener">📅 Add to Google Calendar · ${done + 1} of ${N.length}</a>`
+      : `<button class="btn acc againBtn">✓ All ${N.length} opened · start over</button>`;
+    return `<div class="addall">${main}<small>Save it, come back here, tap for the next night</small><button class="addAllBtn" style="font-size:13px;text-decoration:underline;color:var(--mute);padding:6px">Or download a calendar file (Apple Calendar)</button></div>`;
   }
   const resetHtml = () => `<div class="foot"><button class="btn ghost" id="reset">Start over</button></div>`;
 
@@ -522,6 +539,12 @@ const KEY = "antwerp-film-picker.v1";
       toast(added ? `${added} screening${added === 1 ? "" : "s"} selected` : "All evening screenings already selected"); return;
     }
     if (t.closest(".addAllBtn")) { downloadIcs(); return; }
+    const gc = t.closest(".gcalBtn");
+    if (gc) { // let the link open first, then move on to the next night
+      (S.added ||= {})[gc.dataset.n] = 1; save();
+      setTimeout(() => { const y = $("#picksView").scrollTop; renderPicks(); $("#picksView").scrollTop = y; }, 600); return;
+    }
+    if (t.closest(".againBtn")) { S.added = {}; save(); renderPicks(); return; }
     if (t.closest("#copyWa")) { copyWa(); return; }
     const r = t.closest("#reset");
     if (r) {
@@ -567,7 +590,7 @@ const KEY = "antwerp-film-picker.v1";
     }
     try {
       const url = URL.createObjectURL(new Blob([data], { type: "text/calendar;charset=utf-8" }));
-      if (isIOS) { URL.revokeObjectURL(url); location.href = "data:text/calendar;charset=utf-8," + encodeURIComponent(data); return; }
+      if (isIOS && !/CriOS|FxiOS|EdgiOS/.test(navigator.userAgent)) { URL.revokeObjectURL(url); location.href = "data:text/calendar;charset=utf-8," + encodeURIComponent(data); return; }
       const a = Object.assign(document.createElement("a"), { href: url, download: filename });
       document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 4000);
     } catch (e) { toast("Download blocked here — use the Google buttons"); }

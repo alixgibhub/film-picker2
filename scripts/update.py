@@ -252,6 +252,8 @@ def build(rows, old, errors):
     films.sort(key=lambda f: (min(s["cinema"] not in INDIE for s in f["screenings"]), f["screenings"][0]["date"], f["title"]))
     return films
 
+import enrich
+
 def main():
     old = json.load(open(OUT, encoding="utf-8")) if os.path.exists(OUT) else []
     rows, errors = collect()
@@ -259,6 +261,10 @@ def main():
         print("No screenings found at all; keeping films.json as it is.", errors)
         sys.exit(1)
     films = build(rows, old, errors)
+    try:
+        films = enrich.run(films)
+    except Exception as e:
+        errors.append(f"Details: {e}")
     text = "[\n" + ",\n".join(json.dumps(f, ensure_ascii=False) for f in films) + "\n]\n"
     open(OUT, "w", encoding="utf-8").write(text)
     per = {}
