@@ -75,11 +75,15 @@ def find(f):
                 year = first_year(e)
                 if f.get("year") and year and abs(year - f["year"]) > 1:
                     continue
+                # no year given and only at UGC: a current release, not an older film in the series
+                recent = bool(year and year >= date.today().year - 1)
+                if not f.get("year") and all(s["cinema"] == "UGC" for s in f["screenings"]) and not recent:
+                    continue
                 if wanted:
                     have = {plain(n).split()[-1] for n in names(directors) if plain(n)}
                     if wanted & have:
                         good.append(e)
-                elif year and year >= date.today().year - 1:
+                elif recent:
                     good.append(e)
             if good and (wanted or len(good) == 1):
                 return good[0]
