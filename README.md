@@ -18,5 +18,7 @@ An array of films:
   screenings: [{ date: "YYYY-MM-DD", time: "HH:MM", cinema: "Cartoon's" | "Lumière" | "De Cinema", note?, soldOut? }] }
 ```
 
+Refresh: `.github/workflows/update.yml` runs `scripts/update.py` every morning (and on demand from the Actions tab → Refresh programme → Run workflow). It rebuilds the screenings for today + 14 days from Cartoon's, Lumière, De Cinema and UGC Antwerpen, keeping every other detail already in films.json. Kinepolis isn't included because its website blocks automated visits. A twice-monthly Claude task fills in missing directors, IMDb links, trailers and cast.
+
 Sources each round: cinemacartoons.be/agenda-cinema-cartoons/, lumiere-antwerpen.be/agenda-lumiere-antwerpen/,
 decinema.be/aanbod/ (pages 1–3), film pages for details/posters, IMDb for links/cast, official YouTube trailers.

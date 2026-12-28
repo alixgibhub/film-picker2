@@ -184,7 +184,8 @@ h2.sh{font:700 26px/1.1 var(--serif);margin:28px 0 4px}
 const FILMS = window.__FILMS || [];
 
 const SECTIONS = ["New release", "Classic & repertory", "Series", "Special event"];
-const CINEMAS = ["Cartoon's", "Lumière", "De Cinema"];
+const CINEMAS = ["Cartoon's", "Lumière", "De Cinema", "UGC", "Kinepolis"];
+const INDIE = ["Cartoon's", "Lumière", "De Cinema"];
 const HOT = /last chance|sold out|q&a|lecture|35mm|70mm|one night/i;
 const FOOTER = "Free with Cineville: book with the Cineville rate + your pass number.";
 const KEY = "antwerp-film-picker.v1";
@@ -207,21 +208,26 @@ const KEY = "antwerp-film-picker.v1";
   const imdb = f => f.imdbUrl || `https://www.imdb.com/find/?q=${encodeURIComponent(f.title + " " + f.year)}`;
 
   /* ---------- state ---------- */
-  const fresh = () => ({ dec: {}, hist: [], sel: {}, fS: [], fC: [], view: "swipe", night: false });
+  const fresh = () => ({ dec: {}, hist: [], sel: {}, fS: [], fC: [], indie: false, view: "swipe", night: false });
   let S = fresh();
   try { const raw = localStorage.getItem(KEY); if (raw) S = Object.assign(fresh(), JSON.parse(raw)); } catch (e) {}
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
 
-  const filtered = () => FILMS.filter(f =>
+  /* screenings still to come, within the cinema filters */
+  const nowStr = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}T${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`; };
+  const upcoming = s => `${s.date}T${s.time}` >= nowStr();
+  const vis = f => f.screenings.filter(s => upcoming(s) && (!S.indie || INDIE.includes(s.cinema)) && (!S.fC.length || S.fC.includes(s.cinema)));
+  const filtered = () => FILMS.filter(f => vis(f).length &&
     (!S.fS.length || S.fS.includes(f.section)) &&
-    (!S.fC.length || f.screenings.some(s => S.fC.includes(s.cinema))));
+    true);
   const deck = () => filtered().filter(f => !S.dec[f.id]);
   const liked = () => FILMS.filter(f => S.dec[f.id] === "like");
 
   function summary(f) {
-    const cs = CINEMAS.filter(c => f.screenings.some(s => s.cinema === c));
-    f.screenings.forEach(s => { if (!cs.includes(s.cinema)) cs.push(s.cinema); });
-    const ds = f.screenings.map(s => s.date).sort();
+    const V = vis(f);
+    const cs = CINEMAS.filter(c => V.some(s => s.cinema === c));
+    V.forEach(s => { if (!cs.includes(s.cinema)) cs.push(s.cinema); });
+    const ds = V.map(s => s.date).sort();
     if (!ds.length) return "No screenings yet";
     const [, m1, d1] = parts(ds[0]), [, m2, d2] = parts(ds[ds.length - 1]);
     let range = ds[0] === ds[ds.length - 1] ? `${d1} ${MONTHS[m1 - 1]}`
@@ -240,13 +246,15 @@ const KEY = "antwerp-film-picker.v1";
   function renderFilters() {
     const chip = (grp, v) => `<button class="chip" data-g="${grp}" data-v="${esc(v)}" aria-pressed="${S[grp].includes(v)}">${esc(v)}</button>`;
     $("#filters").innerHTML =
-      `<button class="chip" data-g="all" aria-pressed="${!S.fS.length && !S.fC.length}">All</button>` +
+      `<button class="chip" data-g="all" aria-pressed="${!S.fS.length && !S.fC.length && !S.indie}">All</button>` +
+      `<button class="chip" data-g="indie" aria-pressed="${S.indie}">Independent cinemas only</button><span class="sep"></span>` +
       SECTIONS.filter(s => FILMS.some(f => f.section === s)).map(s => chip("fS", s)).join("") +
-      `<span class="sep"></span>` + CINEMAS.map(c => chip("fC", c)).join("");
+      `<span class="sep"></span>` + CINEMAS.filter(c => FILMS.some(f => f.screenings.some(s => s.cinema === c)) && !(S.indie && !INDIE.includes(c))).map(c => chip("fC", c)).join("");
   }
   $("#filters").addEventListener("click", e => {
     const b = e.target.closest(".chip"); if (!b) return;
-    if (b.dataset.g === "all") { S.fS = []; S.fC = []; }
+    if (b.dataset.g === "all") { S.fS = []; S.fC = []; S.indie = false; }
+    else if (b.dataset.g === "indie") { S.indie = !S.indie; if (S.indie) S.fC = S.fC.filter(c => INDIE.includes(c)); }
     else { const arr = S[b.dataset.g], v = b.dataset.v, i = arr.indexOf(v); i < 0 ? arr.push(v) : arr.splice(i, 1); }
     save(); renderFilters(); renderDeck();
   });
@@ -305,7 +313,7 @@ const KEY = "antwerp-film-picker.v1";
   $("#stack").addEventListener("click", e => {
     const g = e.target.closest("[data-go]"); if (!g) return;
     if (g.dataset.go === "picks") setView("picks");
-    else { S.fS = []; S.fC = []; save(); renderFilters(); renderDeck(); }
+    else { S.fS = []; S.fC = []; S.indie = false; save(); renderFilters(); renderDeck(); }
   });
 
   function attach(el, f) {
@@ -381,7 +389,7 @@ const KEY = "antwerp-film-picker.v1";
   function undo() {
     if (busy || !S.hist.length) return;
     const id = S.hist.pop(), dir = S.dec[id]; delete S.dec[id];
-    if (!filtered().some(f => f.id === id)) { S.fS = []; S.fC = []; renderFilters(); }
+    if (!filtered().some(f => f.id === id)) { S.fS = []; S.fC = []; S.indie = false; renderFilters(); }
     save(); renderDeck(dir); toast("Undone");
   }
   $("#bNo").onclick = () => swipeBtn("skip");
@@ -394,7 +402,7 @@ const KEY = "antwerp-film-picker.v1";
   function openSheet(f, fromDeck) {
     sheetFilm = f;
     const rows = [["Director", f.director], ["Country", f.country], ["Year", f.year], ["Runtime", f.runtime ? f.runtime + " min" : "TBC"], ["Genre", f.genre], ["Cast", f.cast], ["Section", f.section]];
-    const scr = [...f.screenings].sort((a, b) => sk(a) < sk(b) ? -1 : 1);
+    const scr = [...vis(f)].sort((a, b) => sk(a) < sk(b) ? -1 : 1);
     $("#sbody").innerHTML = `
       <h2>${esc(f.title)}</h2>
       <div class="badges">${badgesHtml(f)}</div>
@@ -433,7 +441,7 @@ const KEY = "antwerp-film-picker.v1";
 
   function nights() {
     const items = [];
-    for (const f of liked()) for (const s of f.screenings) if (isSel(f, s) && !s.soldOut) items.push({ f, s });
+    for (const f of liked()) for (const s of f.screenings) if (isSel(f, s) && !s.soldOut && upcoming(s)) items.push({ f, s });
     const g = groupBy(items, x => x.s.date);
     return Object.keys(g).sort().map(date => {
       const list = g[date].sort((a, b) => a.s.time.localeCompare(b.s.time));
@@ -456,16 +464,16 @@ const KEY = "antwerp-film-picker.v1";
     const [y, m, d] = parts(sc.date), wd = new Date(Date.UTC(y, m - 1, d)).getUTCDay();
     return wd === 0 || wd === 6 || sc.time >= "18:00";
   }
-  const eveningNights = () => new Set(liked().flatMap(f => f.screenings.filter(evening).map(sc => sc.date)).concat(nights().map(n => n.date))).size;
+  const eveningNights = () => new Set(liked().flatMap(f => vis(f).filter(evening).map(sc => sc.date)).concat(nights().map(n => n.date))).size;
   function renderPicks() {
-    const L = liked(), v = $("#picksView");
+    const L = liked().filter(f => vis(f).length), v = $("#picksView");
     if (!L.length) {
       v.innerHTML = `<div class="nopicks"><h2>No picks yet</h2><p>Swipe right on the films you fancy and they'll land here.</p><button class="btn acc" data-go="swipe">Start swiping</button></div>${resetHtml()}`;
       return;
     }
     let body;
     if (S.night) {
-      const all = []; L.forEach(f => f.screenings.forEach(s => all.push({ f, s })));
+      const all = []; L.forEach(f => vis(f).forEach(s => all.push({ f, s })));
       const g = groupBy(all, x => x.s.date);
       body = Object.keys(g).sort().map(date => {
         const list = g[date].sort((a, b) => a.s.time.localeCompare(b.s.time));
@@ -474,7 +482,7 @@ const KEY = "antwerp-film-picker.v1";
       }).join("");
     } else {
       body = L.map(f => {
-        const g = groupBy([...f.screenings].sort((a, b) => sk(a) < sk(b) ? -1 : 1), s => s.date);
+        const g = groupBy([...vis(f)].sort((a, b) => sk(a) < sk(b) ? -1 : 1), s => s.date);
         return `<div class="film"><div class="top"><div><h3><button data-info="${esc(f.id)}" style="padding:0;text-align:left">${esc(f.title)}</button></h3><div class="meta">${esc(metaLine(f))}</div></div>
           <button class="x" data-drop="${esc(f.id)}" aria-label="Remove ${esc(f.title)}">✕</button></div>
           ${Object.keys(g).map(d => `<div class="day"><b>${dayLabel(d)}</b><div class="pills">${g[d].map(s => pill(f, s)).join("")}</div></div>`).join("")}</div>`;
@@ -509,7 +517,7 @@ const KEY = "antwerp-film-picker.v1";
     if (t.closest("[data-go]")) { setView("swipe"); return; }
     if (t.closest(".selAllBtn")) {
       let added = 0;
-      for (const f of liked()) for (const sc of f.screenings) if (evening(sc)) { const arr = S.sel[f.id] ||= []; if (!arr.includes(sk(sc))) { arr.push(sk(sc)); added++; } }
+      for (const f of liked()) for (const sc of vis(f)) if (evening(sc)) { const arr = S.sel[f.id] ||= []; if (!arr.includes(sk(sc))) { arr.push(sk(sc)); added++; } }
       const y = $("#picksView").scrollTop; save(); renderPicks(); $("#picksView").scrollTop = y;
       toast(added ? `${added} screening${added === 1 ? "" : "s"} selected` : "All evening screenings already selected"); return;
     }
