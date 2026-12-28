@@ -1,0 +1,2408 @@
+
+
+
+
+
+
+
+
+
+
+
+<!doctype html>
+<html lang="fr">
+<head>
+	
+	
+
+
+
+
+
+
+
+<meta charset="utf-8">
+<meta name="language" content="fr-FR">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no, user-scalable=0">
+<meta name="theme-color" content="#ffffff">
+
+
+<link rel="apple-touch-icon" sizes="180x180" href="./assets/favicon/apple-icon-180x180.png">
+
+
+
+<link rel="manifest" href="./assets/favicon/manifest.json">
+<link rel="icon" type="image/png" sizes="192x192"  href="./assets/favicon/android-icon-192x192.png">
+
+
+
+<link rel="icon" type="image/png" sizes="32x32" href="./assets/favicon/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="96x96" href="./assets/favicon/favicon-96x96.png">
+<link rel="icon" type="image/png" sizes="16x16" href="./assets/favicon/favicon-16x16.png">
+<link rel="icon" type="image/x-icon" sizes="48x48" href="./assets/favicon/favicon.ico">
+
+
+
+<meta name="msapplication-TileColor" content="#ffffff">
+<meta name="msapplication-TileImage" content="./assets/favicon/ms-icon-144x144.png">
+<meta name="msapplication-config" content="./assets/favicon/browserconfig.xml" />
+
+
+
+
+
+
+
+
+        <script type="text/javascript" src="/struts/js/base/jquery-3.4.1.min.js"></script>
+        <script type="text/javascript" src="/struts/js/base/jquery-ui.min.js?s2j=4.0.7"></script>
+            <script type="text/javascript"
+                    src="/struts/i18n/datepicker-fr.min.js?s2j=4.0.7"></script>
+<script type="text/javascript" src="/struts/js/plugins/jquery.form.min.js?s2j=4.0.7"></script>
+<script type="text/javascript" src="/struts/js/plugins/jquery.subscribe.min.js?s2j=4.0.7"></script>
+
+<script type="text/javascript" src="/struts/js/struts2/jquery.struts2.min.js?s2j=4.0.7"></script>
+
+<script type="text/javascript">
+    $(function () {
+        jQuery.struts2_jquery.version = "4.0.7";
+        jQuery.struts2_jquery.loadAtOnce = true;
+        jQuery.scriptPath = "/struts/";
+        jQuery.struts2_jquery.local = "fr";
+        jQuery.struts2_jquery.gridLocal = "fr";
+        jQuery.struts2_jquery.timeLocal = "fr";
+        jQuery.struts2_jquery.datatablesLocal = "fr";
+        jQuery.ajaxSettings.traditional = true;
+
+        jQuery.ajaxSetup({
+            cache: true
+        });
+
+        jQuery.struts2_jquery.require("js/struts2/jquery.ui.struts2.min.js?s2j=4.0.7");
+
+    });
+</script>
+
+    <link id="jquery_theme_link" rel="stylesheet"
+          href="/struts/themes/smoothness/jquery-ui.css?s2j=4.0.7" type="text/css"/>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<script type="text/javascript">
+    var dataLayer = [];
+
+    dataLayer.push('js', new Date());
+    dataLayer.push('config', 'GTM-MW7F6VB', { 'anonymize_ip' : true});
+</script>
+
+
+
+
+    
+    <link rel="stylesheet" href="./lib/hagreed/css/default.css?version=14.41.1-rc1"></link>
+    <link rel="stylesheet" href="./lib/hagreed/css/hagreed.css?version=14.41.1-rc1"></link>
+    <script  type="text/javascript" src="./lib/hagreed/js/hagreed.js?version=14.41.1-rc1" charset="UTF-8" ></script>
+
+    
+    
+        <script id="hagreedinitjs" type="text/javascript" src="./lib/hagreed/js/hagreed.init_be.js?version=14.41.1-rc1" charset="UTF-8" data-token="c049987f-2648-4f83-b33f-b5610070dd85-984604a9-f11e-4546-aebd-c547b47a01e9" ></script>
+    
+    
+
+    
+    <script type="hagreed/javascript" data-consent="hagreed:prehome_ugc">
+        $(document).ready(function() {
+			getAdvertising('INTERSTITIEL', 'body');
+		});
+    </script>
+    
+
+
+
+
+
+
+
+
+
+
+<script type="text/javascript">
+    // Récupération des informations liées au datalayer
+    $(document).ready(function() {
+        let filmId = (typeof ugcFilmId !== 'undefined') ? ugcFilmId : '';
+        let cinemaId = (typeof ugcCinemaId !== 'undefined') ? ugcCinemaId : '';
+        $.ajax({
+            type: 'POST',
+            url : 'analyticsAjaxAction!retrieveDataLayerInformations',
+            data: $.param({ filmId: filmId, cinemaId : cinemaId }) ,
+            async : true,
+            success : function(response) {
+                if(response == undefined) {
+                    return;
+                }
+
+                Array.prototype.push.apply(dataLayer, response.dataLayer);
+
+                <!-- Debug Google Tag Manager -->
+                (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start': new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0], j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-MW7F6VB');
+                <!-- End Google Tag Manager -->
+  
+                
+                <!-- Debut MATOMO -->
+                var _mtm = window._mtm = window._mtm || [];
+                _mtm.push({'mtm.startTime': (new Date().getTime()), 'event': 'mtm.Start'});
+                var d = document, g = d.createElement('script'), s = d.getElementsByTagName('script')[0];
+                g.async = true;
+                g.src = 'https://yoda.ugc.fr/js/container_ebaL9Oo6.js';
+                s.parentNode.insertBefore(g, s);
+                <!-- Fin MATOMO -->
+	            
+            }
+        });
+    });
+</script>
+
+
+
+
+
+
+<link rel="stylesheet" href="./assets/fonts/ugc-icons/style.css?version=14.41.1-rc1"></link>
+<link rel="stylesheet" href="./lib/multiple-select/dist/multiple-select.min.css?version=14.41.1-rc1"></link>
+<link rel="stylesheet" href="./css/application.css?version=14.41.1-rc1"></link>
+
+
+
+
+    <link rel="canonical" href="https://www.ugc.be/cinema.html?id=3">
+
+
+
+
+
+
+
+
+
+
+<meta property="og:image" itemprop="image" content="https://www.ugc.be/assets/img/logo-ugc.jpg">
+
+
+
+<link rel="stylesheet" href="./lib/fontawesome/css/all.min.css?version=14.41.1-rc1"></link>
+
+
+
+<script type="text/javascript">
+    // Récupération des informations liées au datalayer
+    $(document).ready(function() {
+        let tags = {"tags":[]};
+        if(tags) dataLayer.push(tags);
+    });
+</script>
+
+
+
+
+
+
+	
+	
+
+	
+	
+
+
+
+
+
+
+
+	<title>UGC Cinema&rsquo;s Antwerpen</title>
+	<meta name="description" content="" />
+
+
+
+	
+	
+		<script type="application/ld+json">{"url":"https://www.ugc.be/cinema-ugc-cinema-s-antwerpen.html","inLanguage":"fr","mainEntity":{"name":"UGC Cinema’s Antwerpen","address":{"addressLocality":"ANTWERPEN","postalCode":"2018","addressCountry":"Belgique","streetAddress":"VAN ERTBORNSTRAAT 17"},"geo":{"latitude":51.218341,"longitude":4.417569,"@type":"GeoCoordinates"},"telephone":"3 2067 005","@type":"MovieTheater"},"@context":"https://schema.org","@type":"WebPage"}</script>
+	
+
+	
+	
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+    
+
+
+<script id="customjs" type="text/javascript" src="./js/custom.js?version=14.41.1-rc1" data-fav-cinema-title-removed="Cinéma retiré des favoris" data-fav-cinema-title-reconnect="Merci de vous connecter" data-rated-film-rates="notes" data-fav-film-title-remove="watchlist" data-fav-film-title-reconnect="Merci de vous connecter" data-rated-film-rate="note" data-fav-cinema-title-add="Ajouter ce cinéma à mes favoris" data-fav-film-title-removed="Film retiré de ma watchlist" data-fav-cinema-title-remove="Retirer ce cinéma des favoris" data-fav-film-title-add="watchlist" data-fav-cinema-title-added="Cinéma ajouté à mes favoris" data-fav-film-title-added="Film ajouté à ma watchlist" ></script>
+
+<script type="text/javascript">
+    $(document).ready(function() {
+        $.ajax({
+            type: "POST",
+            timeout: 3000,
+            async: false,
+            url: "customAjaxAction!customInit.action",
+            success: function (result) {
+                // Rien à faire
+            },
+            error: function (error) {
+                // Rien à faire
+            }
+        });
+    });
+</script>
+
+
+
+    <script type="text/javascript">
+        $(document).ready(function() {
+            let filmId = '';
+            $.ajax({
+                type: "POST",
+                data: { filmId: filmId},
+                timeout: 3000,
+                async: false,
+                url: "customAjaxAction!customGlobal.action",
+                success: function (result) {
+                    $.publish('handleJsonForCustomGlobal', result);
+                },
+                error: function (error) {
+                    $.publish('handleErrorForCustomGlobal', error);
+                }
+            });
+        });
+    </script>
+
+
+
+
+    
+    <div id="div_1768447763"
+
+
+
+
+></div>
+<script type='text/javascript'>
+jQuery(document).ready(function () { 
+	var options_div_1768447763 = {};
+	options_div_1768447763.jqueryaction = "container";
+	options_div_1768447763.id = "div_1768447763";
+	options_div_1768447763.onsuc = "handleJsonForCustomLocation";
+	options_div_1768447763.onerr = "handleErrorForCustomLocation";
+	options_div_1768447763.href = "/customAjaxAction!customLocation.action";
+	options_div_1768447763.datatype = "json";
+	options_div_1768447763.timeout = 3000;
+    options_div_1768447763.location = true;
+    options_div_1768447763.locationoptions = {enableHighAccuracy: true, timeout: 5000, maximumAge: 0};
+  
+
+$.struts2_jquery.binds = $.struts2_jquery.binds.filter(bind => bind !== 'div_1768447763');
+jQuery.struts2_jquery.bind(jQuery('#div_1768447763'),options_div_1768447763);
+ });  
+</script>
+
+
+
+
+	<script type="text/javascript">
+		var ugcCinemaId = '3';
+	</script>
+</head>
+
+<body>
+	
+	
+		
+	
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+	
+
+
+
+<!-- Header (non affiché pour les apps et iframe) -->
+
+	<header id="headerTop" class="headerTop">
+		<!-- logo + 1st menu -->
+		<div id="preheader">
+			<div class="container">
+				<div class="row">
+					<div class="col-md-10 offset-md-1">
+						<div class="d-flex align-items-center flex-wrap justify-content-between">
+							
+							<a href="/" class="main-logo"><img src="assets/img/logo-ugc-cyan-blanc.png" alt="UGC" /></a>
+
+							<ul id="header-menu-mobile" class="list-inline mb-0 d-md-none">
+								<li class="list-inline-item">
+									<a href="films.html" class="color--dark-blue ">
+										<span class="text-uppercase">Films</span>
+									</a>
+								</li>
+
+								<li class="list-inline-item">
+									<a href="cinemas.html" class="color--dark-blue active">
+										<span class="text-uppercase">Cinémas</span>
+									</a>
+								</li>
+								<li class="list-inline-item">
+									<!-- Régie publicitaire -->
+										<div class="advertising-header"></div>
+									<!-- /Régie publicitaire -->
+								</li>
+                            </ul>
+
+							<ul id="header-menu-icons" class="list-inline mb-0 d-md-none">
+								<li class="list-inline-item">
+									<a href="#" class="color--main-blue d-inline-block" data-toggle="modal" data-target="#modal-global-search">
+										<i class="d-block icon-recherche"></i>
+										<span class="sr-only">Rechercher</span>
+									</a>
+								</li>
+								<li class="list-inline-item">
+									<a href="profil.html" class="color--main-blue d-inline-block">
+										<i class="icon-profil"></i>
+										<span class="sr-only">MY UGC</span>
+									</a>
+								</li>
+
+								<li class="list-inline-item mobile-menu-button">
+									<a href="#" class="color--main-blue d-inline-block" data-toggle="modal" data-target="#modal-menu-mobile">
+										<i class="icon-burger-menu"></i>
+										<span class="sr-only">Menu</span>
+									</a>
+								</li>
+							</ul>
+
+							<ul id="header-menu" class="list-inline mb-0 d-none d-md-block">
+								<li class="list-inline-item">
+									<a href="#" class="text-center color--main-blue" data-toggle="modal" data-target="#modal-global-search">
+										<i class="d-block icon-recherche"></i>
+										<span class="text-uppercase">Rechercher</span>
+									</a>
+								</li>
+
+								<li class="list-inline-item">
+									<a href="profil.html" class="text-center color--main-blue">
+										<i class="d-block icon-profil"></i>
+										<span class="text-uppercase">MY UGC</span>
+									</a>
+								</li>
+
+								
+								
+									
+								
+
+
+
+<li class="list-inline-item">
+<a href="ugc-unlimited-offer.html" class="text-center color--main-blue">
+<i class="d-block icon-ugc-unlimited"></i>
+<span class="text-uppercase">UGC unlimited</span>
+</a>
+</li>
+
+<li class="list-inline-item">
+<a href="les-offres-ugc.html" class="text-center color--main-blue">
+<i class="d-block icon-cartes-et-offres"></i>
+<span class="text-uppercase">Cartes UGC</span>
+</a>
+</li>
+
+							</ul>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+		<!-- /logo + 1st menu -->
+
+		<!-- Main navigation -->
+		<nav class="bg--light-grey d-none d-md-block">
+			<div class="container">
+				<div class="row">
+					<div class="col-md-10 offset-md-1 d-flex align-items-center">
+						<ul class="list-inline mb-0 mr-auto main-nav">
+							<li class="list-inline-item text-uppercase">
+								<a class="color--dark-blue active" href="cinemas.html">Cinémas</a>
+							</li>
+							<li class="list-inline-item text-uppercase">
+								<a class="color--dark-blue " href="films.html">Films</a>
+							</li>
+							
+							
+								<li class="list-inline-item text-uppercase">
+									<a class="color--dark-blue " href="UGCKult_selection.html">UGC Kult Selection</a>
+								</li>
+							
+							<li class="list-inline-item text-uppercase">
+								<a class="color--dark-blue " href="films.html?filter=ugcFamily">UGC Family Selection</a>
+							 </li>
+							<li class="list-inline-item text-uppercase">
+								<a class="color--dark-blue " href="evenements.html">Événements</a>
+							</li>
+							
+							<li class="list-inline-item">
+							<!-- Régie publicitaire -->
+								<div class="advertising-header"></div>
+							<!-- /Régie publicitaire -->
+							</li>
+						</ul>
+
+						
+							<div class="lang-selector ml-5">
+								<div class="container">
+									<div class="row">
+										<div class="col-12 text-center">
+											<div class="dropdown d-inline-block">
+												<a class="dropdown-toggle text-uppercase color--dark-blue" href="#" role="button" id="dropdownLangMob" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                                <span>
+                                                    Français
+                                                    
+                                                </span>
+													<i class="icon-listederoulante-down"></i>
+												</a>
+
+												<div class="dropdown-menu" aria-labelledby="dropdownLangMob">
+													
+														<a class="dropdown-item text-uppercase color--dark-blue" href="#" onclick="changeLanguage('nl_BE')">
+															Nederlands
+														</a>
+													
+													
+												</div>
+											</div>
+										</div>
+									</div>
+								</div>
+							</div>
+						
+					</div>
+				</div>
+			</div>
+		</nav>
+		<!-- Main navigation -->
+	</header>
+
+<!-- /Header -->
+
+
+	<main>
+		
+		
+
+
+
+
+
+<!-- Header Main (non affiché pour les apps et iframe) -->
+
+
+    <!-- Modal: menu mobile -->
+    <div class="modal fade fullscreen-modal" id="modal-menu-mobile" tabindex="-1" role="dialog" aria-labelledby="modal-menu-mobile-title" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg" role="document">
+            <div class="modal-content bg--white color--white">
+                <div class="modal-header sticky bg--white">
+                    <div class="container">
+                        <div class="row">
+                            <div class="col-lg-10 offset-lg-1 d-flex align-items-center justify-content-between">
+                                <div>
+                                <span class="color--dark-blue text-uppercase" id="modal-menu-mobile-title">Menu</span>
+								</div>
+                                 <div class="d-flex justify-content-end align-items-center">
+	                                <div>
+		                                <button type="button" class="close color--dark-blue" data-dismiss="modal" aria-label="Fermer">
+		                                    <span aria-hidden="true"><i class="icon-close"></i></span>
+		                                </button>
+	                                </div>
+								</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modal-body">
+                    <div class="main-links bg--grey">
+                        <div class="container">
+                            <div class="row">
+                                <div class="col-12">
+                                    <ul class="mb-0">
+                                        
+                                        
+                                            
+                                        
+
+
+
+<li class="text-uppercase">
+<a href="ugc-unlimited-offer.html" class="text-center color--dark-blue">
+UGC unlimited
+</a>
+</li>
+<li class="text-uppercase">
+	<a href="les-offres-ugc.html" class="color--dark-blue">Cartes UGC</a>
+</li>
+<li class="text-uppercase">
+	<a href="UGCKult_selection.html" class="color--dark-blue">UGC Kult Selection</a>
+</li>
+<li class="text-uppercase">
+	<a href="films.html?filter=ugcFamily" class="color--dark-blue">UGC Family Selection</a>
+</li>
+<li class="text-uppercase">
+	<a href="evenements.html" class="color--dark-blue">Événements</a>
+</li>
+
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    
+                        <div class="lang-selector">
+                            <div class="container">
+                                <div class="row">
+                                    <div class="col-12 text-center">
+                                        <div class="dropdown d-inline-block">
+                                            <a class="dropdown-toggle text-uppercase color--dark-blue" href="#" role="button" id="dropdownLangMob" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                                <span>
+                                                    Français
+                                                    
+                                                </span>
+                                                <i class="icon-listederoulante-down"></i>
+                                            </a>
+
+                                            <div class="dropdown-menu" aria-labelledby="dropdownLangMob">
+                                                
+                                                    <a class="dropdown-item text-uppercase color--dark-blue" href="#" onclick="changeLanguage('nl_BE')">
+                                                        Nederlands
+                                                    </a>
+                                                
+                                                
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- /Modal: menu mobile -->
+
+<!-- /Header Main -->
+
+
+		<!-- Recherche -->
+		
+
+
+
+
+
+
+<script type="text/javascript">
+    let minCharactersForSearch = 3;
+    	
+    $(document).ready(function(){
+    	
+        $('#modal-global-search').on('shown.bs.modal', function () {
+        	$('#previewSearchKey').trigger('focus')
+        })
+    	
+        // Affichage de la preview
+        $.unsubscribe('showSearchPreview');
+        $.subscribe("showSearchPreview", function(event) {
+            $.publish('reloadPreviewResults');
+        });
+
+        // Affichage des résultats
+        $.unsubscribe('showSearchResults');
+        $.subscribe("showSearchResults", function(event, previewSearchValue) {
+            // Récupération du formulaire d'affichage des résultats
+            let enterSearchForm = document.getElementById('enterSearchForm');
+
+            // Mise à jour de la valeur de recherche
+            $('#enterSearchKey').val(previewSearchValue);
+
+            // Envoi du formulaire d'affichage des résultats
+            enterSearchForm.submit();
+        });
+
+        // Execution de la recherche
+        $.unsubscribe('executeSearch');
+        $.subscribe("executeSearch", function(event, onkeyupEvent) {
+            let previewSearchValue = $('#previewSearchKey').val();
+
+            // Controle de la taille de la recherche
+            if(previewSearchValue.length == 0 || previewSearchValue.length >= minCharactersForSearch) {
+                let character = onkeyupEvent.which || onkeyupEvent.keyCode;
+
+                if(character == 13 && previewSearchValue.trim().length > 0) {
+                    $.publish("showSearchResults", previewSearchValue);
+                } else {
+                    $.publish("showSearchPreview");
+                }
+            }
+        });
+    });
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- Modal: global search -->
+<div class="modal fade fullscreen-modal" id="modal-global-search" tabindex="-1" role="dialog" aria-labelledby="modal-global-search-title" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg" role="document">
+        <div class="modal-content bg--light-grey">
+            <div class="modal-header sticky no-sticky-md bg--white">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-lg-10 offset-lg-1 d-flex align-items-center">
+                            <h5 class="color--dark-blue d-block d-md-none text-uppercase" id="modal-global-search-title"> Recherche</h5>
+
+                            <button type="button" class="close color--dark-blue" data-dismiss="modal" aria-label="Fermer">
+                                <span aria-hidden="true"><i class="icon-close"></i></span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal-body">
+                <!-- Component: search bar big -->
+                <div class="component--search-bar-big">
+                    <div class="container">
+                        <div class="row">
+                            <div class="col-md-10 offset-md-1">
+                                
+
+                                        
+<form id="previewSearchForm" name="previewSearchForm" onsubmit="return false;" action="/searchAjaxAction.action" method="post">
+                                    <input type="hidden" name="page" value="30004" id="previewSearchForm_page"/>
+
+                                    <input type="text" name="searchKey" value="" id="previewSearchKey" onkeyup="javascript:$.publish('executeSearch', event);" placeholder="Rechercher un film, un cinéma, ..."/>
+                                </form>
+
+
+
+
+                                <form id="enterSearchForm" name="enterSearchForm" action="/searchAction.action" method="post" style="display:none;">
+                                    <input type="hidden" name="page" value="30004" id="enterSearchForm_page"/>
+                                    <input type="hidden" name="searchKey" value="" id="enterSearchKey"/>
+                                </form>
+
+
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- /Component: search bar big -->
+
+                <!-- Résultats -->
+                
+                <div id="previewResultsDiv"
+
+
+
+
+></div>
+<script type='text/javascript'>
+jQuery(document).ready(function () { 
+	var options_previewResultsDiv = {};
+	options_previewResultsDiv.jqueryaction = "container";
+	options_previewResultsDiv.id = "previewResultsDiv";
+	options_previewResultsDiv.onsuc = "reloadLozad,handleCinemaFavoris";
+	options_previewResultsDiv.href = "/searchAjaxAction!getPreviewResults.action";
+	options_previewResultsDiv.formids = "previewSearchForm";
+    options_previewResultsDiv.loadingtext = "<div id='spinnerDiv' class='spinner-alteis-div'><div class='spinner-alteis spinner-alteis-big' role='status'><span class='sr-only'>En cours de chargement...</span></div><div class='spinner-alteis spinner-alteis-big' role='status'><span class='sr-only'>Loading...</span></div><div class='spinner-alteis spinner-alteis-big' role='status'><span class='sr-only'>En cours de chargement...</span></div></div>";
+	options_previewResultsDiv.datatype = "html";
+	options_previewResultsDiv.requesttype = "GET";
+	options_previewResultsDiv.listentopics = "reloadPreviewResults";
+	options_previewResultsDiv.deferredloading = true;
+  
+
+$.struts2_jquery.binds = $.struts2_jquery.binds.filter(bind => bind !== 'previewResultsDiv');
+jQuery.struts2_jquery.bind(jQuery('#previewResultsDiv'),options_previewResultsDiv);
+ });  
+</script>
+
+            </div>
+        </div>
+    </div>
+</div>
+<!-- /Modal: search a cinema -->
+
+
+		<!-- Breadcrumb -->
+		<div class="breadcrumb-path">
+			<div class="container">
+				<div class="row">
+					<div class="col-12 col-md-10 offset-md-1">
+						<a href="javascript:history.back();" class="bc-link bc-home">
+							<i class="icon-retour"></i>
+						</a>
+
+						
+						<a href="/" class="bc-link text-uppercase d-none d-md-inline-block">Accueil</a>
+
+						<span class="bc-separator d-none d-md-inline-block">/</span>
+
+						<a href="cinemas.html" class="bc-link text-uppercase active-sm">
+							Cinémas
+						</a>
+
+						<span class="bc-separator d-none d-md-inline-block">/</span>
+
+						<a href="#" class="bc-link text-uppercase d-none d-md-inline-block active">
+							UGC Cinema&rsquo;s Antwerpen
+						</a>
+					</div>
+				</div>
+			</div>
+		</div>
+		<!-- /Breadcrumb -->
+
+		<!-- Modal: filter / sort -->
+      	
+            
+        
+        <div id="div_1738930910"
+
+
+
+
+></div>
+<script type='text/javascript'>
+jQuery(document).ready(function () { 
+	var options_div_1738930910 = {};
+	options_div_1738930910.jqueryaction = "container";
+	options_div_1738930910.id = "div_1738930910";
+	options_div_1738930910.onerr = "handleError";
+	options_div_1738930910.href = "/cinemaAjaxAction!getModalForFiltersAndSorts.action";
+	options_div_1738930910.hrefparameter = "cinemaId=3";
+	options_div_1738930910.datatype = "html";
+	options_div_1738930910.requesttype = "GET";
+  
+
+$.struts2_jquery.binds = $.struts2_jquery.binds.filter(bind => bind !== 'div_1738930910');
+jQuery.struts2_jquery.bind(jQuery('#div_1738930910'),options_div_1738930910);
+ });  
+</script>
+
+       	<!-- /Modal: filter / sort -->
+
+		<!--  Section: Bandeaux CMS, Bandeaux Evenements, labels UGC -->
+		
+			<section>
+				<div class="container">
+					<div class="component--slider-headbands">
+						<div class="slider-wrapper">
+							<div class="slider-slides">
+								
+									<div class="slider-slide">
+										
+											<div class="row mb-md-4 d-none d-md-block">
+												<div class="col-md-10 offset-md-1">
+                                                    
+                                                    
+                                                        
+                                                        
+                                                            <img class="w-100" src="https://www.ugc.be/dynamique/images/cinemas/programmation_1114x225fr.jpg" alt="">
+                                                        
+                                                    
+												</div>
+											</div>
+										
+
+										
+											<div class="row mb-2 d-md-none d-block">
+												<div class="col-md-10 offset-md-1">
+                                                    
+                                                    
+                                                            
+                                                            
+                                                                <img class="w-100" src="https://www.ugc.be/dynamique/images/cinemas/programmation_1114x356fr.jpg" alt="">
+                                                            
+                                                    
+												</div>
+											</div>
+										
+									</div>
+								
+
+								
+
+								
+							</div>
+
+							<div class="slider-navigation col-md-10 offset-md-1 d-none">
+								<button type="button" class="prev-slide color--main-blue cta">
+									<i class="icon-arrowslider-left"></i><span class="sr-only">Précédent</span>
+								</button>
+
+								<button type="button" class="next-slide color--main-blue cta">
+									<i class="icon-arrowslider-right"></i><span class="sr-only">Suivant</span>
+								</button>
+							</div>
+						</div>
+					</div>
+				</div>
+			</section>
+		
+		<!--  /Section: Beandeaux CMS, Bandeaux Evenements, labels UGC -->
+
+		<!-- Section: cinema title -->
+		<section id="cinema-heading">
+			<div class="container">
+				<div class="row">
+					<div class="col-md-10 offset-md-1">
+						
+					</div>
+				</div>
+				<div class="row">
+					<div class="col-md-10 offset-md-1">
+						<div class="block--title text-uppercase">
+							<h1>
+								UGC Cinema&rsquo;s Antwerpen
+
+								
+
+								
+								
+									
+										
+										
+										
+										
+										
+									
+
+
+
+
+
+
+
+
+
+        
+<form id="cinemaForm_3503ac47_85d8_4f8c_9cb0_890fc6b72405" name="cinemaForm_3503ac47_85d8_4f8c_9cb0_890fc6b72405" onsubmit="javascript:return false;" action="/cinemasFavorisAction.action" method="post" class="d-none">
+	<input type="hidden" name="cinemaId" value="3" id="cinemaForm_3503ac47_85d8_4f8c_9cb0_890fc6b72405_cinemaId"/>
+</form>
+
+
+
+
+
+
+
+
+
+	
+	
+	
+
+
+<a id="updateCinemaPrefereLink_3503ac47_85d8_4f8c_9cb0_890fc6b72405"  href="javascript:void(0)" class=" add-to-fav d-none" title="Ajouter ce cinéma à mes favoris" data-toggle="tooltip" data-fav-cinema-name="UGC Cinema’s Antwerpen" data-fav-cinema="" data-placement="top" data-fav-cinema-id="3">
+	<i class="icon-favoris"></i>
+</a>
+<script type='text/javascript'>
+jQuery(document).ready(function () {
+	var options_updateCinemaPrefereLink_3503ac47_85d8_4f8c_9cb0_890fc6b72405 = {};
+	options_updateCinemaPrefereLink_3503ac47_85d8_4f8c_9cb0_890fc6b72405.jqueryaction = "anchor";
+	options_updateCinemaPrefereLink_3503ac47_85d8_4f8c_9cb0_890fc6b72405.id = "updateCinemaPrefereLink_3503ac47_85d8_4f8c_9cb0_890fc6b72405";
+	options_updateCinemaPrefereLink_3503ac47_85d8_4f8c_9cb0_890fc6b72405.onsuc = "hideLinkWithSpinner,handleJsonResult_3503ac47_85d8_4f8c_9cb0_890fc6b72405";
+	options_updateCinemaPrefereLink_3503ac47_85d8_4f8c_9cb0_890fc6b72405.onerr = "handleError";
+	options_updateCinemaPrefereLink_3503ac47_85d8_4f8c_9cb0_890fc6b72405.onbef = "showLinkWithSpinner";
+	options_updateCinemaPrefereLink_3503ac47_85d8_4f8c_9cb0_890fc6b72405.href = "/cinemasFavorisAjaxAction!updateCinemaFavori.action";
+	options_updateCinemaPrefereLink_3503ac47_85d8_4f8c_9cb0_890fc6b72405.formids = "cinemaForm_3503ac47_85d8_4f8c_9cb0_890fc6b72405";
+	options_updateCinemaPrefereLink_3503ac47_85d8_4f8c_9cb0_890fc6b72405.datatype = "json";
+    options_updateCinemaPrefereLink_3503ac47_85d8_4f8c_9cb0_890fc6b72405.validatehref = "#";
+
+$.struts2_jquery.binds = $.struts2_jquery.binds.filter(bind => bind !== 'updateCinemaPrefereLink_3503ac47_85d8_4f8c_9cb0_890fc6b72405');
+jQuery.struts2_jquery.bind(jQuery('#updateCinemaPrefereLink_3503ac47_85d8_4f8c_9cb0_890fc6b72405'),options_updateCinemaPrefereLink_3503ac47_85d8_4f8c_9cb0_890fc6b72405);
+ });
+</script>
+
+<script type="text/javascript">
+	$(document).ready( function() {
+		$.unsubscribe('handleJsonResult_3503ac47_85d8_4f8c_9cb0_890fc6b72405');
+		$.subscribe('handleJsonResult_3503ac47_85d8_4f8c_9cb0_890fc6b72405', function(event, data) {
+			$.publish('handleJsonResultForCinemaFavori', {
+				event : event,
+				linkId : 'updateCinemaPrefereLink_3503ac47_85d8_4f8c_9cb0_890fc6b72405',
+				addAndRedirectUrl: '\/cinemasFavorisRestrictedAction!addAndRedirect.action?cinemaId=3&notLoggedRedirectType=CINEMA&notLoggedRedirectId=3',
+				successScript: "",
+				successScriptTimeout: 2000
+			});
+		});
+	});
+</script>
+
+								
+								
+							</h1>
+						</div>
+
+						<p class="p--medium address text-center text-md-left">
+							VAN ERTBORNSTRAAT 17 2018 ANTWERPEN
+						</p>
+
+						<div class="block--cta">
+							<div class="row ml-md-0">
+								
+								
+									
+									
+								
+
+								
+
+								
+
+								<div class="col-6 col-md-4 pl-4 pr-2 pr-md-2 pl-md-0">
+									<button class="btn cta cta--dark-blue submit rounded-0 mt-3 py-2 w-100 d-none d-md-block d-none d-md-block" id="showTariff" onclick="smoothScrollHash('#cinema-tarifs', 100)">
+										<span>Tarifs</span>
+									</button>
+									<button class="btn cta cta--dark-blue submit rounded-0 mt-3 py-2 w-100 d-md-none" id="showTariff" data-toggle="modal" data-target="#modal-tariff">
+										<span>Tarifs</span>
+									</button>
+								</div>
+								<div class="col-6 col-md-4 pl-2 pr-4 pr-md-2 pl-md-0">
+									<button class="btn cta cta--dark-blue submit rounded-0 mt-3 py-2 w-100 d-none d-md-block" id="showInfosPratiques" onclick="smoothScrollHash('#cinema-useful-info', 100)">
+										<span>Infos pratiques</span>
+									</button>
+									<button class="btn cta cta--dark-blue submit rounded-0 mt-3 py-2 w-100 d-md-none" id="showInfosPratiques" data-toggle="modal" data-target="#modal-useful-info-3">
+										<span>Infos pratiques</span>
+									</button>
+								</div>
+								<div class="col-6 col-md-4 pl-4 pr-2 pr-md-2 pl-md-0">
+									<button class="btn cta cta--dark-blue submit rounded-0 mt-3 py-2 w-100 d-none d-md-block" id="showAccessibilite" onclick="smoothScrollHash('#cinema-access', 100)">
+										<span>Accessibilité</span>
+									</button>
+									<button class="btn cta cta--dark-blue submit rounded-0 mt-3 py-2 w-100 d-md-none" id="showAccessibilite" data-toggle="modal" data-target="#modal-accessibilite">
+										<span>Accessibilité</span>
+									</button>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+		<!-- /Section: cinema title -->
+
+		<!-- Section: film screenings -->
+		
+			<section id="film-screenings" class="pt-2">
+				<div class="component--tabs">
+					<div class="tab-content mt-4 mt-md-0" id="nav-tabContent-screening">
+						<div class="container">
+							<div class="row">
+								<div class="col-md-10 offset-md-1">
+									<!-- Component: nav filters -->
+									<ul class="component--nav-filters no-bullets" >
+										<li class="text-uppercase" id="searchFilm">
+											<label for="search-screening" class="color--main-blue d-flex">
+												<i class="icon-recherche"></i><span>Rechercher un film</span>
+											</label>
+
+											<div class="input-wrapper">
+												        
+<form id="searchForm" name="searchForm" onsubmit="javascript:return false;" action="/cinemaAction.action" method="post">
+													<i class="icon-recherche"></i>
+													<input type="text" name="searchFilmKey" value="" id="search-screening" class="input-search" onkeyup="javascript:$.publish('applySearchFilm');" placeholder="Rechercher un film"/>
+												</form>
+
+
+
+
+												<button type="button" class="close-btn">
+													<i class="icon-close"></i>
+												</button>
+											</div>
+										</li>
+										<li class="text-uppercase">
+											<a href="#" class="color--main-blue d-flex" data-toggle="modal" data-target="#modal-filter-sort">
+												<i class="icon-filtrer"></i><span>Filtrer / Trier</span>
+											</a>
+										</li>
+									</ul>
+									<!-- /Component: nav filters -->
+
+									
+									<span class="p--medium mt-4 color--pink d-none" id="searchTextNotLongEnough" >
+										La recherche doit contenir au moins 3 caractères
+									</span>
+								</div>
+							</div>
+						</div>
+
+						<!-- Component: slider dates -->
+						<div class="component--slider-dates">
+							<div class="dates-nav">
+								<div class="bg--light-grey">
+									<div class="container">
+										<div class="row">
+											<div class="col-md-10 offset-md-1">
+												<div class="position-relative slider-bar">
+													<div class="slider-slides col-10">
+														
+														
+															<div
+																	id="nav_date_2026-12-28"
+																	class="slider-item slider-active"
+																	data-index="0"
+															>
+																	<span class="text-uppercase">
+																		
+																			Aujourd'hui
+																		
+																		
+																		
+																	</span>
+															</div>
+														
+															<div
+																	id="nav_date_2026-12-29"
+																	class="slider-item "
+																	data-index="1"
+															>
+																	<span class="text-uppercase">
+																		
+																		
+																			Demain
+																		
+																		
+																	</span>
+															</div>
+														
+															<div
+																	id="nav_date_2026-12-30"
+																	class="slider-item "
+																	data-index="2"
+															>
+																	<span class="text-uppercase">
+																		
+																		
+																		
+																			Mer. 30 d&eacute;c.
+																		
+																	</span>
+															</div>
+														
+															<div
+																	id="nav_date_2026-12-31"
+																	class="slider-item "
+																	data-index="3"
+															>
+																	<span class="text-uppercase">
+																		
+																		
+																		
+																			Jeu. 31 d&eacute;c.
+																		
+																	</span>
+															</div>
+														
+															<div
+																	id="nav_date_2027-01-01"
+																	class="slider-item "
+																	data-index="4"
+															>
+																	<span class="text-uppercase">
+																		
+																		
+																		
+																			Ven. 01 janv.
+																		
+																	</span>
+															</div>
+														
+															<div
+																	id="nav_date_2027-01-02"
+																	class="slider-item "
+																	data-index="5"
+															>
+																	<span class="text-uppercase">
+																		
+																		
+																		
+																			Sam. 02 janv.
+																		
+																	</span>
+															</div>
+														
+															<div
+																	id="nav_date_2027-01-03"
+																	class="slider-item "
+																	data-index="6"
+															>
+																	<span class="text-uppercase">
+																		
+																		
+																		
+																			Dim. 03 janv.
+																		
+																	</span>
+															</div>
+														
+															<div
+																	id="nav_date_2027-01-04"
+																	class="slider-item "
+																	data-index="7"
+															>
+																	<span class="text-uppercase">
+																		
+																		
+																		
+																			Lun. 04 janv.
+																		
+																	</span>
+															</div>
+														
+															<div
+																	id="nav_date_2027-01-05"
+																	class="slider-item "
+																	data-index="8"
+															>
+																	<span class="text-uppercase">
+																		
+																		
+																		
+																			Mar. 05 janv.
+																		
+																	</span>
+															</div>
+														
+													</div>
+													<div class="col-2 calendar-div">
+														<input type="text" name="" id="showing-datepicker" class="datepicker d-none flex-grow-1"/>
+														<button type="button" class="cta color--main-blue show-datepicker">
+															<i class="icon-calendrier"></i>
+														</button>
+														<script type="text/javascript">
+															$(document).ready( function() {
+																initCalendarDate([20261228, 20261229, 20261230, 20261231, 20270101, 20270102, 20270103, 20270104, 20270105], "L'ensemble des séances de la semaine à venir (du mercredi au mardi suivant) est disponible chaque mardi, à 09 heures.");
+															});
+														</script>
+													</div>
+
+													<div class="slider-navigation">
+														<button type="button" class="prev-slide color--main-blue cta">
+															<i class="icon-arrowslider-left"></i><span class="sr-only">Précédent</span>
+														</button>
+
+														<button type="button" class="next-slide color--main-blue cta">
+															<i class="icon-arrowslider-right"></i><span class="sr-only">Suivant</span>
+														</button>
+													</div>
+												</div>
+											</div>
+										</div>
+									</div>
+								</div>
+							</div>
+
+							<script type="text/javascript">
+								$(document).ready( function() {
+									
+									$.unsubscribe('changeDate_0');
+									$.subscribe('changeDate_0', function(event, data) {
+										$('#date').val('2026-12-28');
+									});
+									
+									$.unsubscribe('changeDate_1');
+									$.subscribe('changeDate_1', function(event, data) {
+										$('#date').val('2026-12-29');
+									});
+									
+									$.unsubscribe('changeDate_2');
+									$.subscribe('changeDate_2', function(event, data) {
+										$('#date').val('2026-12-30');
+									});
+									
+									$.unsubscribe('changeDate_3');
+									$.subscribe('changeDate_3', function(event, data) {
+										$('#date').val('2026-12-31');
+									});
+									
+									$.unsubscribe('changeDate_4');
+									$.subscribe('changeDate_4', function(event, data) {
+										$('#date').val('2027-01-01');
+									});
+									
+									$.unsubscribe('changeDate_5');
+									$.subscribe('changeDate_5', function(event, data) {
+										$('#date').val('2027-01-02');
+									});
+									
+									$.unsubscribe('changeDate_6');
+									$.subscribe('changeDate_6', function(event, data) {
+										$('#date').val('2027-01-03');
+									});
+									
+									$.unsubscribe('changeDate_7');
+									$.subscribe('changeDate_7', function(event, data) {
+										$('#date').val('2027-01-04');
+									});
+									
+									$.unsubscribe('changeDate_8');
+									$.subscribe('changeDate_8', function(event, data) {
+										$('#date').val('2027-01-05');
+									});
+									
+								});
+							</script>
+
+							<form id="filtersForm" name="filtersForm" action="/cinemaAction.action" method="post">
+								<input type="hidden" name="cinemaId" value="3" id="cinemaId"/>
+								<input type="hidden" name="date" value="28/12/26" id="date"/>
+								<input type="hidden" name="page" value="30007" id="page"/>
+							</form>
+
+
+
+
+							<div class="dates-content">
+								
+								<div id="div_1300255790"
+
+
+
+
+></div>
+<script type='text/javascript'>
+jQuery(document).ready(function () { 
+	var options_div_1300255790 = {};
+	options_div_1300255790.jqueryaction = "container";
+	options_div_1300255790.id = "div_1300255790";
+	options_div_1300255790.oncom = "reloadAnalyticsClicks,reloadLozad,handleFilmFavoris";
+	options_div_1300255790.onsuc = "smoothScrollToFilmComponent";
+	options_div_1300255790.onerr = "handleError";
+	options_div_1300255790.href = "/showingsCinemaAjaxAction!getShowingsForCinemaPage.action";
+	options_div_1300255790.formids = "filtersForm,searchForm,filter-sort-form";
+    options_div_1300255790.loadingtext = "<div id='spinnerDiv' class='spinner-alteis-div'><div class='spinner-alteis spinner-alteis-big' role='status'><span class='sr-only'>En cours de chargement...</span></div><div class='spinner-alteis spinner-alteis-big' role='status'><span class='sr-only'>Loading...</span></div><div class='spinner-alteis spinner-alteis-big' role='status'><span class='sr-only'>En cours de chargement...</span></div></div>";
+	options_div_1300255790.datatype = "html";
+	options_div_1300255790.requesttype = "GET";
+	options_div_1300255790.listentopics = "reloadShowingsBlock,reloadShowingsAndFilters";
+  
+
+$.struts2_jquery.binds = $.struts2_jquery.binds.filter(bind => bind !== 'div_1300255790');
+jQuery.struts2_jquery.bind(jQuery('#div_1300255790'),options_div_1300255790);
+ });  
+</script>
+
+							</div>
+
+							
+							<!-- /Component: slider dates -->
+						</div>
+					</div>
+				</div>
+			</section>
+		
+		<!-- /Section: film screenings -->
+
+		<!-- Section: do not miss -->
+		
+		<!-- /Section: do not miss -->
+
+		<!-- Section: infos -->
+		
+			<section id="cinema-infos">
+				
+				
+					<div id="cinema-tarifs" class="info-component d-none d-md-block">
+						<div class="container title-container">
+							<div class="row">
+								<div class="col-md-10 offset-md-1 d-flex justify-content-between">
+									<h2 class="title--main-caps">
+										<span href="#" class="color--dark-blue">Tarifs</span>
+									</h2>
+
+									<a href="javascript:void(0);" onclick="javascript:$.publish('smoothScrollToHeadingForCinemaPage');" role="button" class="color--main-blue d-flex align-items-center">
+										<i class="icon-listederoulante-down mr-1" style="transform: rotate(180deg);"></i>
+										<span class="text-uppercase">
+											Haut de page
+										</span>
+									</a>
+								</div>
+							</div>
+						</div>
+
+						<!-- Component: tabs -->
+						<div class="container info-container">
+							<div class="row">
+									
+								
+
+
+
+
+
+
+
+
+    <div class="d-none d-md-block col-md-8 offset-md-2 info-section">
+
+        
+            <div class="section--title text-uppercase color--dark-blue">
+                Tarifs
+            </div>
+        
+
+        <!-- Component: list prices -->
+        <ul class="component--list-prices">
+            
+                <li class="d-flex justify-content-between">
+                    <div class="info-wrapper">
+                        <div class="block--title color--dark-blue text-uppercase">Tarif Plein</div>
+                        <p class="p--medium color--grey">Tarif plein</p>
+                    </div>
+
+                    <div class="price color--main-blue">14,25 €</div>
+                </li>
+            
+                <li class="d-flex justify-content-between">
+                    <div class="info-wrapper">
+                        <div class="block--title color--dark-blue text-uppercase">Tarif Salle REX</div>
+                        <p class="p--medium color--grey"></p>
+                    </div>
+
+                    <div class="price color--main-blue">15,25 €</div>
+                </li>
+            
+                <li class="d-flex justify-content-between">
+                    <div class="info-wrapper">
+                        <div class="block--title color--dark-blue text-uppercase">Tarif Réduit</div>
+                        <p class="p--medium color--grey">Tarif valable pour les jeunes jusqu'à 18 ans et les étudiants (seulement sur présentation de la carte étudiant).</p>
+                    </div>
+
+                    <div class="price color--main-blue">12,25 €</div>
+                </li>
+            
+                <li class="d-flex justify-content-between">
+                    <div class="info-wrapper">
+                        <div class="block--title color--dark-blue text-uppercase">UGC Morning</div>
+                        <p class="p--medium color--grey">Tarif valable pour les séances avant 12h00 le dimanche et jours fériés.</p>
+                    </div>
+
+                    <div class="price color--main-blue">9,00 €</div>
+                </li>
+            
+                <li class="d-flex justify-content-between">
+                    <div class="info-wrapper">
+                        <div class="block--title color--dark-blue text-uppercase">Groupes Scolaires</div>
+                        <p class="p--medium color--grey">Tarif valable pour les séances avant 12h00 du lundi au vendredi. Min 70 personnes, uniquement sur réservation par mail à Mieke Van Himbergen (mvanhimbergen@ugc.be) ou par téléphone au 03/206.70.04</p>
+                    </div>
+
+                    <div class="price color--main-blue">5,50 €</div>
+                </li>
+            
+                <li class="d-flex justify-content-between">
+                    <div class="info-wrapper">
+                        <div class="block--title color--dark-blue text-uppercase">SUPPLÉMENT FILM +2H10</div>
+                        <p class="p--medium color--grey">Sauf pour les Pass UGC Unlimited et cartes UGC+ et cartes solo</p>
+                    </div>
+
+                    <div class="price color--main-blue">1,00 €</div>
+                </li>
+            
+                <li class="d-flex justify-content-between">
+                    <div class="info-wrapper">
+                        <div class="block--title color--dark-blue text-uppercase">Supplément film 3D</div>
+                        <p class="p--medium color--grey">Sauf pour les Pass UGC Unlimited et cartes UGC+ et UGC Solo</p>
+                    </div>
+
+                    <div class="price color--main-blue">1,00 €</div>
+                </li>
+            
+                <li class="d-flex justify-content-between">
+                    <div class="info-wrapper">
+                        <div class="block--title color--dark-blue text-uppercase">Lunettes 3D</div>
+                        <p class="p--medium color--grey">Location pour lunettes 3D Avtive</p>
+                    </div>
+
+                    <div class="price color--main-blue">2,00 €</div>
+                </li>
+            
+                <li class="d-flex justify-content-between">
+                    <div class="info-wrapper">
+                        <div class="block--title color--dark-blue text-uppercase">Formule 5 (UGC+)</div>
+                        <p class="p--medium color--grey">Places utilisables du dimanche 18h30 au vendredi 18h30</p>
+                    </div>
+
+                    <div class="price color--main-blue">45 € (soit 9€ la place)</div>
+                </li>
+            
+                <li class="d-flex justify-content-between">
+                    <div class="info-wrapper">
+                        <div class="block--title color--dark-blue text-uppercase">Formule 7 (UGC+)</div>
+                        <p class="p--medium color--grey">Places utilisables tous les jours, même le week-end</p>
+                    </div>
+
+                    <div class="price color--main-blue">52,50 € (soit 10,50€ la place)</div>
+                </li>
+            
+                <li class="d-flex justify-content-between">
+                    <div class="info-wrapper">
+                        <div class="block--title color--dark-blue text-uppercase">UGC Unlimited</div>
+                        <p class="p--medium color--grey">Pass valable tous les jours, à toutes les séances</p>
+                    </div>
+
+                    <div class="price color--main-blue">21,90 € par mois</div>
+                </li>
+            
+        </ul>
+        <!-- /Component: list prices -->
+    </div>
+
+							</div>
+						</div>
+						<!-- /Component: tabs -->
+					</div>
+				
+				
+
+				
+				<div id="cinema-useful-info" class="info-component d-none d-md-block">
+					<div class="container title-container">
+						<div class="row">
+							<div class="col-md-10 offset-md-1 d-flex justify-content-between">
+								<h2 class="title--main-caps">
+									<span href="#" class="color--dark-blue">Infos pratiques</span>
+								</h2>
+
+								<a href="javascript:void(0);" onclick="javascript:$.publish('smoothScrollToHeadingForCinemaPage');" role="button" class="color--main-blue d-flex align-items-center">
+									<i class="icon-listederoulante-down mr-1" style="transform: rotate(180deg);"></i>
+									<span class="text-uppercase">
+										Haut de page
+									</span>
+								</a>
+							</div>
+						</div>
+					</div>
+
+					<!-- Component: tabs -->
+					<div class="container info-container">
+						<div class="row">
+							<div class="col-md-10 offset-md-1 info-section">
+								<div class="row">
+									<div class="col-md-6">
+										
+										
+											<div class="map-wrapper">
+												<img src="dynamique/images/cinemaMaps/UGC CINEMAS ANTWERPEN.png" alt="Plan du cinéma" />
+											</div>
+										
+									</div>
+
+									
+									
+
+
+
+
+
+
+
+
+    <div class="col-md-6 d-flex flex-column mt-auto mb-auto custom-padding">
+        <div class="section--title text-uppercase color--dark-blue">
+            Comment venir
+        </div>
+
+        <!-- Component: list icon + infos -->
+        <ul class="component--list-icon-infos">
+            
+                <li class="d-flex">
+                    
+
+                    <div class="info-wrapper">
+                        <p class="p--medium color--grey">
+                            <strong>VÉLO</strong> • Plusieurs emplacements pour vélos sont prévus à proximité du cinéma, dans la Van Ertbornstraat, l’Anneessensstraat et la De Keyserlei.
+                            <br />
+                            
+                        </p>
+                    </div>
+                </li>
+            
+                <li class="d-flex">
+                    
+
+                    <div class="info-wrapper">
+                        <p class="p--medium color--grey">
+                            Une station de vélos partagés VELO se trouve juste à côté du cinéma, dans la Van Ertbornstraat
+                            <br />
+                            
+                        </p>
+                    </div>
+                </li>
+            
+                <li class="d-flex">
+                    
+
+                    <div class="info-wrapper">
+                        <p class="p--medium color--grey">
+                            <strong>TRAIN</strong> • La Gare Centrale d’Anvers se situe à 400 m de l’entrée du cinéma
+                            <br />
+                            
+                        </p>
+                    </div>
+                </li>
+            
+                <li class="d-flex">
+                    
+
+                    <div class="info-wrapper">
+                        <p class="p--medium color--grey">
+                            <strong>BUS</strong> • L’arrêt de bus sur la Franklin Rooseveltplaats se trouve à 100 m de l’entrée du cinéma
+                            <br />
+                            
+                        </p>
+                    </div>
+                </li>
+            
+                <li class="d-flex">
+                    
+
+                    <div class="info-wrapper">
+                        <p class="p--medium color--grey">
+                            <strong>MÉTRO</strong> • Lignes 3, 5, 8, 9 et 10 – La station de métro « Opera » se situe à 200 m du cinéma
+                            <br />
+                            
+                        </p>
+                    </div>
+                </li>
+            
+                <li class="d-flex">
+                    
+
+                    <div class="info-wrapper">
+                        <p class="p--medium color--grey">
+                            <strong>TRAM</strong> • Lignes 1, 10 et 24 – L’arrêt de tram « Opera » se situe à 200 m du cinéma
+                            <br />
+                            
+                        </p>
+                    </div>
+                </li>
+            
+                <li class="d-flex">
+                    
+
+                    <div class="info-wrapper">
+                        <p class="p--medium color--grey">
+                            <strong>VOITURE</strong> • Le parking De Keyser (Interparking) est situé sous le cinéma, dans le même bâtiment. L’entrée se trouve dans la Van Ertbornstraat
+                            <br />
+                            
+                        </p>
+                    </div>
+                </li>
+            
+                <li class="d-flex">
+                    
+
+                    <div class="info-wrapper">
+                        <p class="p--medium color--grey">
+                            Si vous en avez la possibilité, privilégiez le covoiturage.
+                            <br />
+                            
+                        </p>
+                    </div>
+                </li>
+            
+        </ul>
+        <!-- /Component: list icon + infos -->
+    </div>
+
+
+								</div>
+							</div>
+						</div>
+
+						<div class="row">
+							<div class="col-md-10 offset-md-1 info-section">
+								<div class="row">
+									
+									
+
+
+
+
+
+
+
+
+
+									
+									
+
+
+
+
+
+
+
+    <div class="col-md-6 info-section">
+        <div class="section--title text-uppercase color--dark-blue">
+            Divers
+        </div>
+
+        <div class="component--block-useful-info bg--light-grey">
+            <!-- Component: list icon + infos -->
+            <ul class="component--list-icon-infos">
+                
+                    <li class="d-flex">
+                        <div class="info-wrapper">
+                            <p class="block--title text-uppercase color--dark-blue">Abréviations Versions</p>
+                            <p class="p--medium color--grey">VN = Version néerlandaise</p>
+                        </div>
+                    </li>
+                
+                    <li class="d-flex">
+                        <div class="info-wrapper">
+                            <p class="block--title text-uppercase color--dark-blue">Abréviations Versions</p>
+                            <p class="p--medium color--grey">VONstNL = Version néerlandaise avec sous-titres néerlandais</p>
+                        </div>
+                    </li>
+                
+                    <li class="d-flex">
+                        <div class="info-wrapper">
+                            <p class="block--title text-uppercase color--dark-blue">Abréviations Versions</p>
+                            <p class="p--medium color--grey">VOstNL= Version originale avec sous-titres néerlandais</p>
+                        </div>
+                    </li>
+                
+                    <li class="d-flex">
+                        <div class="info-wrapper">
+                            <p class="block--title text-uppercase color--dark-blue">Abréviations Versions</p>
+                            <p class="p--medium color--grey">VOstBIL= Version originale avec sous-titres néerlandais/français</p>
+                        </div>
+                    </li>
+                
+            </ul>
+            <!-- /Component: list icon + infos -->
+        </div>
+    </div>
+
+
+								</div>
+							</div>
+						</div>
+					</div>
+					<!-- /Component: tabs -->
+				</div>
+				
+
+				
+				<div id="cinema-access" class="info-component d-none d-md-block">
+					<div class="container title-container">
+						<div class="row">
+							<div class="col-md-10 offset-md-1 d-flex justify-content-between">
+								<h2 class="title--main-caps">
+									<span href="#" class="color--dark-blue">Accessibilité</span>
+								</h2>
+
+								<a href="javascript:void(0);" onclick="javascript:$.publish('smoothScrollToHeadingForCinemaPage');" role="button" class="color--main-blue d-flex align-items-center">
+									<i class="icon-listederoulante-down mr-1" style="transform: rotate(180deg);"></i>
+									<span class="text-uppercase">
+										Haut de page
+									</span>
+								</a>
+							</div>
+						</div>
+					</div>
+
+					<!-- Component: tabs -->
+					<div class="container info-container">
+						<div class="row">
+								
+							
+
+
+
+
+
+
+
+    <div class="d-none d-md-block col-md-8 offset-md-2">
+        <!-- Component: list icon + infos -->
+        <ul class="component--list-icon-infos">
+            
+                <li class="d-flex">
+                    
+
+                    <div class="info-wrapper">
+                        <p class="block--title text-uppercase color--dark-blue">
+                            Salles pour personnes à mobilité réduite
+                        </p>
+                        <p class="p--medium color--grey">
+                            Le cinéma est accessible aux personnes à mobilité réduite, à l'exception des salles de cinéma 2, 4 et 8.
+                        </p>
+                    </div>
+                </li>
+            
+                <li class="d-flex">
+                    
+
+                    <div class="info-wrapper">
+                        <p class="block--title text-uppercase color--dark-blue">
+                            Sécurité
+                        </p>
+                        <p class="p--medium color--grey">
+                            La sécurité de notre public passe avant tout. Après une concertation approfondie avec les instances de sécurité, des mesures de sécurité strictes ont été mises en place dans nos cinémas. Tous les visiteurs seront fouillés. Pour cette raison, nous vous conseillons de vous présenter bien avant la séance surtout pour les spectateurs n'ayant pas effectué leur réservation. Sacs à dos et sacs ne seront pas tolérés. Ne prenez donc que l'essentiel avec vous. Merci de votre compréhension.
+                        </p>
+                    </div>
+                </li>
+            
+        </ul>
+        <!-- /Component: list icon + infos -->
+    </div>
+
+						</div>
+					</div>
+					<!-- /Component: tabs -->
+				</div>
+				
+			</section>
+		
+		<!-- /Section: infos -->
+
+		<!-- Modal: useful info -->
+		
+			
+		
+		<div id="div_2012149273"
+
+
+
+
+></div>
+<script type='text/javascript'>
+jQuery(document).ready(function () { 
+	var options_div_2012149273 = {};
+	options_div_2012149273.jqueryaction = "container";
+	options_div_2012149273.id = "div_2012149273";
+	options_div_2012149273.onsuc = "successfullyLoadedModalUsefulInfo";
+	options_div_2012149273.onerr = "handleError";
+	options_div_2012149273.href = "/cinemaAjaxAction!getModalForUsefulInfo.action";
+	options_div_2012149273.hrefparameter = "cinemaId=3";
+	options_div_2012149273.datatype = "html";
+	options_div_2012149273.requesttype = "GET";
+  
+
+$.struts2_jquery.binds = $.struts2_jquery.binds.filter(bind => bind !== 'div_2012149273');
+jQuery.struts2_jquery.bind(jQuery('#div_2012149273'),options_div_2012149273);
+ });  
+</script>
+
+		<!-- /Modal: useful info -->
+
+		<!-- Modal: warning -->
+		
+		<!-- /Modal: warning -->
+
+		<!-- Modal : tariff -->
+		
+			
+
+
+
+
+
+<div class="modal fade fullscreen-modal modal-useful-info" id="modal-tariff" tabindex="-1" role="dialog" aria-labelledby="modal-tariff-title" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header sticky bg--white d-flex align-items-center">
+                <div class="color--dark-blue text-uppercase" id="modal-useful-info-title">Tarifs</div>
+                <button type="button" class="close color--dark-blue" data-dismiss="modal" aria-label="Fermer">
+                    <span aria-hidden="true"><i class="icon-close"></i></span>
+                </button>
+            </div>
+
+            <div class="modal-body">
+                <div class="component--accordion-links">
+                    <ul class="accordion no-bullets">
+                        
+                        
+                            
+                        
+
+
+
+
+
+
+
+
+    <li class="accordion-item">
+        
+
+        <div class="" id="">
+            <!-- Component: list prices -->
+            <ul class="component--list-prices">
+                
+                    <li class="d-flex justify-content-between">
+                        <div class="info-wrapper">
+                            <div class="block--title color--dark-blue text-uppercase">Tarif Plein</div>
+                            <p class="p--medium color--grey">Tarif plein</p>
+                        </div>
+
+                        <div class="price color--main-blue">14,25 €</div>
+                    </li>
+                
+                    <li class="d-flex justify-content-between">
+                        <div class="info-wrapper">
+                            <div class="block--title color--dark-blue text-uppercase">Tarif Salle REX</div>
+                            <p class="p--medium color--grey"></p>
+                        </div>
+
+                        <div class="price color--main-blue">15,25 €</div>
+                    </li>
+                
+                    <li class="d-flex justify-content-between">
+                        <div class="info-wrapper">
+                            <div class="block--title color--dark-blue text-uppercase">Tarif Réduit</div>
+                            <p class="p--medium color--grey">Tarif valable pour les jeunes jusqu'à 18 ans et les étudiants (seulement sur présentation de la carte étudiant).</p>
+                        </div>
+
+                        <div class="price color--main-blue">12,25 €</div>
+                    </li>
+                
+                    <li class="d-flex justify-content-between">
+                        <div class="info-wrapper">
+                            <div class="block--title color--dark-blue text-uppercase">UGC Morning</div>
+                            <p class="p--medium color--grey">Tarif valable pour les séances avant 12h00 le dimanche et jours fériés.</p>
+                        </div>
+
+                        <div class="price color--main-blue">9,00 €</div>
+                    </li>
+                
+                    <li class="d-flex justify-content-between">
+                        <div class="info-wrapper">
+                            <div class="block--title color--dark-blue text-uppercase">Groupes Scolaires</div>
+                            <p class="p--medium color--grey">Tarif valable pour les séances avant 12h00 du lundi au vendredi. Min 70 personnes, uniquement sur réservation par mail à Mieke Van Himbergen (mvanhimbergen@ugc.be) ou par téléphone au 03/206.70.04</p>
+                        </div>
+
+                        <div class="price color--main-blue">5,50 €</div>
+                    </li>
+                
+                    <li class="d-flex justify-content-between">
+                        <div class="info-wrapper">
+                            <div class="block--title color--dark-blue text-uppercase">SUPPLÉMENT FILM +2H10</div>
+                            <p class="p--medium color--grey">Sauf pour les Pass UGC Unlimited et cartes UGC+ et cartes solo</p>
+                        </div>
+
+                        <div class="price color--main-blue">1,00 €</div>
+                    </li>
+                
+                    <li class="d-flex justify-content-between">
+                        <div class="info-wrapper">
+                            <div class="block--title color--dark-blue text-uppercase">Supplément film 3D</div>
+                            <p class="p--medium color--grey">Sauf pour les Pass UGC Unlimited et cartes UGC+ et UGC Solo</p>
+                        </div>
+
+                        <div class="price color--main-blue">1,00 €</div>
+                    </li>
+                
+                    <li class="d-flex justify-content-between">
+                        <div class="info-wrapper">
+                            <div class="block--title color--dark-blue text-uppercase">Lunettes 3D</div>
+                            <p class="p--medium color--grey">Location pour lunettes 3D Avtive</p>
+                        </div>
+
+                        <div class="price color--main-blue">2,00 €</div>
+                    </li>
+                
+                    <li class="d-flex justify-content-between">
+                        <div class="info-wrapper">
+                            <div class="block--title color--dark-blue text-uppercase">Formule 5 (UGC+)</div>
+                            <p class="p--medium color--grey">Places utilisables du dimanche 18h30 au vendredi 18h30</p>
+                        </div>
+
+                        <div class="price color--main-blue">45 € (soit 9€ la place)</div>
+                    </li>
+                
+                    <li class="d-flex justify-content-between">
+                        <div class="info-wrapper">
+                            <div class="block--title color--dark-blue text-uppercase">Formule 7 (UGC+)</div>
+                            <p class="p--medium color--grey">Places utilisables tous les jours, même le week-end</p>
+                        </div>
+
+                        <div class="price color--main-blue">52,50 € (soit 10,50€ la place)</div>
+                    </li>
+                
+                    <li class="d-flex justify-content-between">
+                        <div class="info-wrapper">
+                            <div class="block--title color--dark-blue text-uppercase">UGC Unlimited</div>
+                            <p class="p--medium color--grey">Pass valable tous les jours, à toutes les séances</p>
+                        </div>
+
+                        <div class="price color--main-blue">21,90 € par mois</div>
+                    </li>
+                
+            </ul>
+            <!-- /Component: list prices -->
+        </div>
+    </li>
+
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+		
+		<!-- /Modal : tariff -->
+
+		<!-- Modal : accessibilite -->
+		
+
+
+
+
+
+<div class="modal fade fullscreen-modal modal-useful-info" id="modal-accessibilite" tabindex="-1" role="dialog" aria-labelledby="modal-accessibilite-title" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header sticky bg--white d-flex align-items-center">
+                <div class="color--dark-blue text-uppercase" id="modal-useful-info-title">Accessibilité</div>
+                <button type="button" class="close color--dark-blue" data-dismiss="modal" aria-label="Fermer">
+                    <span aria-hidden="true"><i class="icon-close"></i></span>
+                </button>
+            </div>
+
+            <div class="modal-body">
+                <div class="component--accordion-links">
+                    <ul class="accordion no-bullets">
+                        
+                        
+
+
+
+
+
+
+
+    <li class="accordion-item">
+        <div class="accordion-content" id="info-4">
+            <!-- Component: list icon + infos -->
+            <ul class="component--list-icon-infos">
+                
+                    <li class="d-flex">
+                        
+
+                        <div class="info-wrapper">
+                            <p class="block--title text-uppercase color--dark-blue">
+                                Salles pour personnes à mobilité réduite
+                            </p>
+                            <p class="p--medium color--grey">
+                                Le cinéma est accessible aux personnes à mobilité réduite, à l'exception des salles de cinéma 2, 4 et 8.
+                            </p>
+                        </div>
+                    </li>
+                
+                    <li class="d-flex">
+                        
+
+                        <div class="info-wrapper">
+                            <p class="block--title text-uppercase color--dark-blue">
+                                Sécurité
+                            </p>
+                            <p class="p--medium color--grey">
+                                La sécurité de notre public passe avant tout. Après une concertation approfondie avec les instances de sécurité, des mesures de sécurité strictes ont été mises en place dans nos cinémas. Tous les visiteurs seront fouillés. Pour cette raison, nous vous conseillons de vous présenter bien avant la séance surtout pour les spectateurs n'ayant pas effectué leur réservation. Sacs à dos et sacs ne seront pas tolérés. Ne prenez donc que l'essentiel avec vous. Merci de votre compréhension.
+                            </p>
+                        </div>
+                    </li>
+                
+            </ul>
+            <!-- /Component: list icon + infos -->
+        </div>
+    </li>
+
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+		<!-- /Modal : accessibilite -->
+
+		
+		
+		
+
+		
+		
+
+
+
+
+
+<!-- Footer Main (non affiché pour les apps et iframe) -->
+
+    <!-- Section: footer main -->
+    <section id="footer-main">
+        
+        
+            
+        
+
+
+
+
+
+    </section>
+    <!-- /Section: footer main -->
+
+    <!-- Section: player footer -->
+    <section id="player-footer" class="bg--midnight-blue"></section>
+    <!-- /Section: player footer -->
+
+
+	</main>
+
+	
+	
+		
+	
+
+
+
+
+
+
+
+
+<!-- Trailer -->
+<div class="modal fade component--modal-video" id="modal-see-video" tabindex="-1" role="dialog" aria-labelledby="modal-see-video-title" aria-hidden="true">
+	<div class="modal-dialog modal-dialog-centered modal-lg" role="document">
+		<div class="modal-content" style="background-color: transparent;">
+			<div class="modal-header px-0">
+				<div class="container p-0">
+					<div class="row">
+						<div class="offset-11 col-1 d-flex justify-content-end">
+							<div class="video-header bg--dark-blue">
+								<button type="button" class="close color--white m-0" data-dismiss="modal" aria-label="Fermer">
+									<span aria-hidden="true"><i class="icon-close"></i></span>
+								</button>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<div class="modal-body bg--dark-blue">
+				<div class="container-fluid">
+					<div class="row">
+						<div class="col-12">
+							<div class="position-relative">
+								<div class="content">
+									<div class="video-wrapper">
+										<video class="lozad" controls="controls" data-poster="">
+											Your browser does not support the video tag.
+										</video>
+
+										<div class="video-remaining">
+											Prochaine bande-annonce dans&nbsp;
+											<span class="video-remaining-seconds">x</span>
+											secondes
+											<span aria-hidden="true" style="margin-left: 4px; font-size: 14px;" class="video-remaining-close">
+												<i class="icon-close"></i>
+											</span>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+
+					<div class="row">
+						<div class="col-8 d-flex justify-content-start align-items-center">
+							<p class="color--white text-uppercase video-title">&nbsp;</p>
+						</div>
+						<div class="col-4 d-flex justify-content-end align-items-center">
+							<p class="color--white text-uppercase video-subtitle">&nbsp;</p>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+<!-- /Trailer -->
+
+<!-- Footer (non affiché pour les apps et iframe) -->
+
+	<footer>
+		
+		
+			<!-- Footer useful links -->
+			<div class="footer-useful-links bg--midnight-blue">
+				<div class="container">
+					<div id="social-links-footer" class="row">
+						<div class="col-md-10 offset-md-1">
+							<ul class="list-inline text-center social-menu">
+								<li class="list-inline-item">
+           <a href="https://www.facebook.com/ugcbelgique" id="clickFacebook" class="color--white bg--deep-blue d-inline-block position-relative facebook" title="Cin&eacute;mas UGC sur Facebook" target="_blank">
+               <i class="icon-facebook"></i>
+               <span class="sr-only">Facebook</span>
+           </a>
+       </li>
+
+       <li class="list-inline-item">
+           <a href="https://www.instagram.com/ugc.belgique/" id="clickInstagram" class="color--white bg--deep-blue d-inline-block position-relative instagram" title="Cin&eacute;mas UGC sur Instagram" target="_blank">
+               <i class="icon-instagram"></i>
+               <span class="sr-only">Instagram</span>
+           </a>
+       </li>
+							</ul>
+						</div>
+					</div>
+
+                    <!-- Desktop -->
+                    <div id="help-links" class="row mt-3 d-none d-md-flex">
+                        <div class="col-md-9 offset-md-1">
+                            <div class="container">
+	<div class="row  help-links-cols">
+		<!-- A PROPOS -->
+		<div class="col">
+			<h3 class="help-links-col-title">&nbsp;
+				
+			</h3>
+
+
+		</div>
+		<div class="col">
+			<h3 class="help-links-col-title">
+				À PROPOS D'UGC
+			</h3>
+
+			<ul>
+				<li><a href="https://groupeugc.com/ugc-recrute/" target="_blank" >UGC Recrute</a></li>
+				<li><a href="https://groupeugc.com/" target="_blank" >Groupe UGC</a></li>
+				<li><a href="https://www.ugc.fr/" target="_blank" >UGC France</a></li>
+				<li><a href="https://www.ugc.be/B2B_products.html">B2B</a></li>
+
+			</ul>
+		</div>
+        
+
+		<!-- AIDE -->
+		<div class="col">
+			<h3 class="help-links-col-title">
+				AIDE & CONTACT
+			</h3>
+
+			<ul>
+				<li><a href="https://www.ugc.be/aide.html">Besoin d'aide ?</a></li>
+				<li><a href="https://www.ugc.be/contact.html">Contact</a></li>
+				<li><a href="https://www.ugc.be/chartespectateurs.html">Charte des spectateurs</a></li>
+			</ul>
+		</div>
+
+
+		<!-- APP -->
+		<div class="col footer-app-ugc">
+			<h3 class="help-links-col-title">
+				L'APPLICATION UGC
+			</h3>
+
+			<ul>
+				<li><a href="https://apps.apple.com/fr/app/ugc/id503875877" target="_blank" >App Store</a></li>
+				<li><a href="https://play.google.com/store/apps/details?id=air.ugc.fr.ugcdirect" target="_blank" >Google Play Store</a></li>
+			</ul>
+		</div>
+		<div class="col">
+			<h3 class="help-links-col-title">&nbsp;
+				
+			</h3>
+
+
+		</div>
+	</div>
+</div>
+                        </div>
+                    </div>
+
+                    <!-- Mobile -->
+                    <div id="help-links" class="row mt-3 d-md-none">
+                        <div class="container">
+    <div class="row help-links-row mb-0">
+        <!-- A PROPOS -->
+        <div class="col-6">
+            <h3 class="help-links-col-title"> À PROPOS D'UGC </h3>
+
+            <ul>
+				<li><a href="https://groupeugc.com/ugc-recrute/">UGC Recrute</a></li>
+				<li><a href="https://groupeugc.com/">Groupe UGC</a></li>
+								<li><a href="https://www.ugc.fr/">UGC FR</a></li>
+				<li><a href="https://www.ugc.be/B2B_products.html">B2B</a></li>
+            </ul>
+        </div>
+        <div class="col-6">
+              <h3 class="help-links-col-title">
+                AIDE &amp; CONTACT
+            </h3>
+
+            <ul>
+				<li><a href="https://www.ugc.be/aide.html">Besoin d'aide ?</a></li>
+				<li><a href="https://www.ugc.be/contact.html">Contact</a></li>
+				<li><a href="https://www.ugc.be/chartespectateurs.html">Charte des spectateurs</a></li>
+            </ul>
+        </div>
+    </div>
+    
+</div>
+                    </div>
+
+					<div id="policy-links" class="row">
+						<div class="col-md-10 offset-md-1">
+							<ul class="policy-links-list">
+								<li>
+	<a href="politique_confidentialite.html">Politique de confidentialité</a>
+</li>
+<li>
+	<a href="conditions-MonCompte.html">Conditions générales</a>
+</li>
+<li>
+	<a href="mentionslegales.html">Mentions légales</a>
+</li>
+<li>
+	<a href="#"  id="open-hagreed">Cookies</a>
+</li>
+							</ul>
+						</div>
+						<div class="col-md-1 align-self-center">
+							<span class="color--dark-blue text-center">v14.41.1-rc1</span>
+						</div>
+					</div>
+				</div>
+			</div>
+			<!-- /Footer useful links -->
+		
+	</footer>
+
+<!-- /Footer -->
+
+<script  type="text/javascript" src="./js/popper.min.js?version=14.41.1-rc1" ></script>
+<script  type="text/javascript" src="./js/bootstrap.min.js?version=14.41.1-rc1" ></script>
+
+
+<script  type="text/javascript" src="./lib/slick/slick.min.js?version=14.41.1-rc1" ></script>
+
+<script  type="text/javascript" src="./lib/typeahead/typeahead.bundle.min.js?version=14.41.1-rc1" ></script>
+<script  type="text/javascript" src="./lib/typeahead/bloodhound.min.js?version=14.41.1-rc1" ></script>
+
+<script  type="text/javascript" src="./lib/stacktable/stacktable.js?version=14.41.1-rc1" ></script>
+
+<script  type="text/javascript" src="./lib/underscore/underscore-min.js?version=14.41.1-rc1" ></script>
+
+<script  type="text/javascript" src="./lib/jquery.mask.min.js?version=14.41.1-rc1" ></script>
+
+<script  type="text/javascript" src="./lib/lozad/lozad.min.js?version=14.41.1-rc1" ></script>
+
+<script  type="text/javascript" src="./lib/js.cookie/js.cookie.min.js?version=14.41.1-rc1" ></script>
+
+<script  type="text/javascript" src="./js/main.js?version=14.41.1-rc1" ></script>
+<script  type="text/javascript" src="./js/alteis.js?version=14.41.1-rc1" ></script>
+<script  type="text/javascript" src="./js/trailer.js?version=14.41.1-rc1" ></script>
+<script  type="text/javascript" src="./js/lozad.js?version=14.41.1-rc1" ></script>
+
+<script id="appsjs" type="text/javascript" src="./js/apps.js?version=14.41.1-rc1" async="" data-env="prod" data-domain="ugc.be" data-debug="false" ></script>
+
+<script  type="text/javascript" src="./js/validation-utils.js?version=14.41.1-rc1" ></script>
+<script  type="text/javascript" src="./js/dateselect.js?version=14.41.1-rc1" ></script>
+
+<script  type="text/javascript" src="./js/pages/header.js?version=14.41.1-rc1" ></script>
+<script  type="text/javascript" src="./js/pages/maintenance.js?version=14.41.1-rc1" ></script>
+
+<script id="advertisingcampaignjs" type="text/javascript" src="./js/pages/advertising-campaign.js?version=14.41.1-rc1" data-page="30007" ></script>
+
+<!-- Scripts UGC -->
+
+<!-- /Scripts UGC -->
+
+<!-- Container Hagreed -->
+<div id="hagreed" class="hagreed"></div>
+<!-- /Container Hagreed -->
+
+
+	<script  type="text/javascript" src="./js/pages/cinema.js?version=14.41.1-rc1" ></script>
+    <script  type="text/javascript" src="./js/pages/countdown.js?version=14.41.1-rc1" ></script>
+</body>
+
+</html>
