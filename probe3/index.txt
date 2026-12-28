@@ -1,0 +1,4 @@
+ugc_list.html 200 33655 https://www.ugc.be/cinemasAjaxAction!getCinemasList.action
+ugc_cinemas.js 200 858 https://www.ugc.be/js/pages/cinemas.js
+ugc_cinema.js 200 6691 https://www.ugc.be/js/pages/cinema.js
+ugc_film.js 200 4132 https://www.ugc.be/js/pages/film.js
