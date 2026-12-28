@@ -12,11 +12,11 @@ jobs:
         with: { ref: probe }
       - name: fetch pages
         run: |
-          mkdir -p probe4
+          mkdir -p probe5
           UA="Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"
-          get(){ curl -sL -A "$UA" -H "Accept-Language: nl-BE,nl;q=0.9" -m 40 -o "probe4/$1" -w "$1 %{http_code} %{size_download} %{url_effective}\n" "$2" >> probe4/index.txt || echo "$1 FAIL" >> probe4/index.txt; }
-          get ugc_antw.html "https://www.ugc.be/cinema-ugc-cinema-s-antwerpen.html"
+          get(){ curl -sL -A "$UA" -H "Accept-Language: nl-BE,nl;q=0.9" -m 40 -o "probe5/$1" -w "$1 %{http_code} %{size_download} %{url_effective}\n" "$2" >> probe5/index.txt || echo "$1 FAIL" >> probe5/index.txt; }
+          get ugc_show.html "https://www.ugc.be/showingsCinemaAjaxAction!getShowingsForCinemaPage.action?cinemaId=3&date=2027-01-02&page=30007"
       - name: commit
         run: |
           git config user.name probe; git config user.email probe@users.noreply.github.com
-          git add probe4 && git commit -m "probe4 results" && git push
+          git add probe5 && git commit -m "probe5 results" && git push
