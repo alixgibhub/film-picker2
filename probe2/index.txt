@@ -1,0 +1,2 @@
+ugc_cinemas.html 200 43301 https://www.ugc.be/cinemas.html
+ugc_films.html 200 42829 https://www.ugc.be/films.html
